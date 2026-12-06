@@ -1,0 +1,8 @@
+{
+  "id": "example",
+  "name": "Example Module",
+  "apiVersion": 1,
+  "requires": [],
+  "provides": [],
+  "entry": "example.exe"
+}

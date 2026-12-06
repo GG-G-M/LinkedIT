@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkedit.dev/schema/handshake.schema.json",
+  "title": "LinkedIT Handshake",
+  "type": "object",
+  "required": ["appVersion", "protocolVersion", "role"],
+  "properties": {
+    "appVersion": {
+      "type": "string",
+      "description": "Human-facing app version, e.g. 0.1.0"
+    },
+    "protocolVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Wire-format version. Must match on both sides."
+    },
+    "role": {
+      "type": "string",
+      "enum": ["pc", "phone"]
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "model": { "type": "string" },
+        "os": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

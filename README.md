@@ -1,2 +1,37 @@
 # LinkedIT
-Laptop ↔ phone interconnectivity for Windows and Android.
+
+One app for your laptop and one for your phone. Install once, and get the
+interconnectivity that normally costs six tools and six setup flows: screen
+mirroring, file transfer, clipboard, notifications, phone-as-webcam, screen
+recording, lock, presence, and device location.
+
+Everything runs over **adb** and plain LAN sockets — no vendor SDK, no DLL
+injection, no Xiaomi PC Manager.
+
+| | |
+|---|---|
+| **Platforms** | Windows (C# / .NET 10) · Android (Kotlin) |
+| **Status** | Early development — foundation only |
+| **Protocol** | `protocolVersion` 1 |
+
+## Repository layout
+
+```
+pc/         .NET solution — tray, capability bus, modules
+phone/      Gradle project — the APK
+protocol/   wire spec + JSON schemas
+modules/    module manifests
+docs/       architecture and roadmap
+.github/    CI workflows
+```
+
+## Build
+
+```powershell
+dotnet build pc/LinkedIT.sln
+```
+
+## License
+
+Not chosen yet. Copyright © 2026 GG-G-M. **All rights reserved** until a
+license is added.

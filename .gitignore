@@ -1,0 +1,26 @@
+# ---- .NET ----
+bin/
+obj/
+.vs/
+*.user
+*.suo
+artifacts/
+*.nupkg
+TestResults/
+
+# ---- Android / Gradle ----
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+*.apk
+*.aab
+
+# ---- misc ----
+*.log
+Thumbs.db
+.DS_Store
+node_modules/

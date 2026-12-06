@@ -1,0 +1,14 @@
+<Project>
+
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <Product>LinkedIT</Product>
+    <Company>LinkedIT</Company>
+    <Authors>GG-G-M</Authors>
+    <Copyright>Copyright © 2026 GG-G-M. All rights reserved.</Copyright>
+  </PropertyGroup>
+
+</Project>

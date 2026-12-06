@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkedit.dev/schema/module-manifest.schema.json",
+  "title": "LinkedIT Module Manifest",
+  "type": "object",
+  "required": ["id", "name", "apiVersion", "entry"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "name": { "type": "string" },
+    "apiVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Capability-bus API version this module was built against."
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "provides": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "entry": {
+      "type": "string",
+      "description": "Executable or script the host launches."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Required for downloaded modules; optional for bundled ones."
+    }
+  },
+  "additionalProperties": false
+}
