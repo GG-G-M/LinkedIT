@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using LinkedIT.Core;
@@ -7,24 +8,40 @@ using LinkedIT.Transport;
 
 namespace LinkedIT.App.ViewModels;
 
+/// <summary>One row in the modules list.</summary>
+public sealed record ModuleRow(string Id, string Name, string Detail, bool Ok);
+
 public sealed class MainViewModel : INotifyPropertyChanged
 {
     private readonly AdbClient _adb = new();
+    private readonly ModuleLoader _moduleLoader = new();
     private string _status = "Ready.";
+    private string _moduleSummary = "No modules found.";
     private bool _isBusy;
 
     public MainViewModel()
     {
         RefreshCommand = new AsyncRelayCommand(RefreshAsync);
+        LoadModules();
         _ = RefreshAsync();
     }
 
     public ObservableCollection<DeviceInfo> Devices { get; } = [];
 
+    public ObservableCollection<ModuleRow> Modules { get; } = [];
+
+    public CapabilityBus Bus { get; } = new();
+
     public string Status
     {
         get => _status;
         private set => Set(ref _status, value);
+    }
+
+    public string ModuleSummary
+    {
+        get => _moduleSummary;
+        private set => Set(ref _moduleSummary, value);
     }
 
     public bool IsBusy
@@ -38,6 +55,48 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ICommand RefreshCommand { get; }
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    private void LoadModules()
+    {
+        var root = Path.Combine(AppContext.BaseDirectory, "modules");
+        var results = _moduleLoader.Discover(root);
+
+        Modules.Clear();
+        var loaded = 0;
+
+        foreach (var result in results)
+        {
+            if (result.IsValid && result.Manifest is { } manifest)
+            {
+                Bus.Register(new ModuleCapabilityProvider(manifest));
+
+                var provides = manifest.Provides.Count == 0
+                    ? "no capabilities"
+                    : string.Join(", ", manifest.Provides);
+
+                Modules.Add(new ModuleRow(
+                    manifest.Id,
+                    manifest.Name,
+                    $"api {manifest.ApiVersion} · {provides}",
+                    Ok: true));
+
+                loaded++;
+            }
+            else
+            {
+                var folder = Path.GetFileName(result.Path);
+                Modules.Add(new ModuleRow(
+                    folder,
+                    folder,
+                    result.Error ?? "invalid manifest",
+                    Ok: false));
+            }
+        }
+
+        ModuleSummary = loaded == 0
+            ? "No valid modules found."
+            : $"{loaded} module(s) loaded.";
+    }
 
     private async Task RefreshAsync()
     {

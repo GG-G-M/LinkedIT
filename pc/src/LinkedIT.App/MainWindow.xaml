@@ -2,8 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="LinkedIT"
-        Height="540"
-        Width="780"
+        Height="560"
+        Width="860"
         WindowStartupLocation="CenterScreen">
 
     <Grid Margin="24">
@@ -34,23 +34,56 @@
                        Foreground="#374151" />
         </StackPanel>
 
-        <Border Grid.Row="2"
-                BorderBrush="#E5E7EB"
-                BorderThickness="1"
-                CornerRadius="8">
-            <ListView ItemsSource="{Binding Devices}" BorderThickness="0">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel Margin="4">
-                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding State}"
-                                       Foreground="#6B7280"
-                                       FontSize="12" />
-                        </StackPanel>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-        </Border>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <DockPanel Grid.Column="0">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Devices"
+                           FontWeight="SemiBold"
+                           Margin="2,0,0,6" />
+                <Border BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8">
+                    <ListView ItemsSource="{Binding Devices}" BorderThickness="0">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="4">
+                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding State}"
+                                               Foreground="#6B7280"
+                                               FontSize="12" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Border>
+            </DockPanel>
+
+            <DockPanel Grid.Column="2">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="{Binding ModuleSummary}"
+                           FontWeight="SemiBold"
+                           Margin="2,0,0,6" />
+                <Border BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8">
+                    <ListView ItemsSource="{Binding Modules}" BorderThickness="0">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="4">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Detail}"
+                                               Foreground="#6B7280"
+                                               FontSize="12"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Border>
+            </DockPanel>
+        </Grid>
 
         <TextBlock Grid.Row="3"
                    Text="{Binding AdbPath, StringFormat='adb: {0}'}"

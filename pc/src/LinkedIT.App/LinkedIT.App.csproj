@@ -16,4 +16,10 @@
     <ProjectReference Include="..\LinkedIT.Transport\LinkedIT.Transport.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\..\..\modules\**\*.json"
+             Link="modules\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
