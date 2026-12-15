@@ -1,0 +1,12 @@
+{
+  "id": "files",
+  "name": "Files",
+  "apiVersion": 1,
+  "requires": ["storage"],
+  "provides": [
+    "rpc.command:files.send",
+    "rpc.command:files.receive",
+    "rpc.command:files.list"
+  ],
+  "entry": "LinkedIT.Modules.Files.exe"
+}

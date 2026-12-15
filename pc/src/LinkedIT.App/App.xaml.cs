@@ -64,6 +64,11 @@ public partial class App : System.Windows.Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        if (MainWindow?.DataContext is IDisposable disposable)
+        {
+            disposable.Dispose();
+        }
+
         DisposeTray();
         base.OnExit(e);
     }

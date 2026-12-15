@@ -21,3 +21,6 @@ jobs:
 
       - name: Build
         run: dotnet build pc/LinkedIT.sln -c Release --nologo
+
+      - name: Test
+        run: dotnet test pc/LinkedIT.sln -c Release --no-build --nologo

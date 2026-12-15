@@ -32,3 +32,30 @@ Validated against [`protocol/schema/module-manifest.schema.json`](../protocol/sc
 - `provides` names capabilities the module adds to the bus.
 - A downloaded module must carry a `sha256`. A bundled one may omit it.
 - Uninstall is deleting the folder.
+
+## Host ↔ module protocol
+
+The host launches the manifest's `entry` with the working directory set to the
+module folder and talks to it over stdin/stdout, one JSON object per line:
+
+```json
+{"id":"8f3c…","method":"files.push","params":{"serial":"…","localPath":"C:\\…","remotePath":"/sdcard/Download/"}}
+{"id":"8f3c…","result":{"ok":true}}
+{"id":"8f3c…","error":"local file not found: C:\\…"}
+```
+
+- Requests are matched to responses by `id`. Lines without an `id` are events
+  and are ignored by the current host.
+- An `error` response rejects that request only; the module keeps running.
+- If the module process exits, every pending request fails and the next request
+  starts a fresh process.
+- The host closes stdin to stop a module cleanly.
+
+The **files** module ships with the app under `modules/files/`. Its methods:
+
+| Method | Params | Result |
+|---|---|---|
+| `ping` | — | `{ module, apiVersion, protocolVersion }` |
+| `files.push` | `serial`, `localPath`, `remotePath` | `{ ok, remotePath }` |
+| `files.pull` | `serial`, `remotePath`, `localPath` | `{ ok, localPath }` |
+| `files.list` | `serial`, `path` | `{ path, entries: [{ name, isDirectory }] }` |

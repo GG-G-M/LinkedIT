@@ -14,6 +14,9 @@
   <ItemGroup>
     <ProjectReference Include="..\LinkedIT.Core\LinkedIT.Core.csproj" />
     <ProjectReference Include="..\LinkedIT.Transport\LinkedIT.Transport.csproj" />
+    <ProjectReference Include="..\LinkedIT.Modules.Files\LinkedIT.Modules.Files.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
   </ItemGroup>
 
   <ItemGroup>
@@ -21,5 +24,14 @@
              Link="modules\%(RecursiveDir)%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <Target Name="CopyFilesModule" AfterTargets="Build">
+    <ItemGroup>
+      <FilesModuleFiles Include="..\LinkedIT.Modules.Files\bin\$(Configuration)\net10.0\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(FilesModuleFiles)"
+          DestinationFiles="@(FilesModuleFiles->'$(OutDir)modules\files\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>

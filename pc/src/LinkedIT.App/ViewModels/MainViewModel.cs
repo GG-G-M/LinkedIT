@@ -11,10 +11,13 @@ namespace LinkedIT.App.ViewModels;
 /// <summary>One row in the modules list.</summary>
 public sealed record ModuleRow(string Id, string Name, string Detail, bool Ok);
 
-public sealed class MainViewModel : INotifyPropertyChanged
+public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 {
+    private sealed record LoadedModule(string Directory, ModuleManifest Manifest);
+
     private readonly AdbClient _adb = new();
     private readonly ModuleLoader _moduleLoader = new();
+    private readonly Dictionary<string, LoadedModule> _loaded = new(StringComparer.OrdinalIgnoreCase);
     private string _status = "Ready.";
     private string _moduleSummary = "No modules found.";
     private bool _isBusy;
@@ -23,6 +26,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         RefreshCommand = new AsyncRelayCommand(RefreshAsync);
         LoadModules();
+        Files = new FilesViewModel(Devices, CreateFilesHost);
         _ = RefreshAsync();
     }
 
@@ -31,6 +35,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<ModuleRow> Modules { get; } = [];
 
     public CapabilityBus Bus { get; } = new();
+
+    public FilesViewModel Files { get; }
 
     public string Status
     {
@@ -62,6 +68,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var results = _moduleLoader.Discover(root);
 
         Modules.Clear();
+        _loaded.Clear();
         var loaded = 0;
 
         foreach (var result in results)
@@ -69,6 +76,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             if (result.IsValid && result.Manifest is { } manifest)
             {
                 Bus.Register(new ModuleCapabilityProvider(manifest));
+                _loaded[manifest.Id] = new LoadedModule(result.Path, manifest);
 
                 var provides = manifest.Provides.Count == 0
                     ? "no capabilities"
@@ -98,6 +106,16 @@ public sealed class MainViewModel : INotifyPropertyChanged
             : $"{loaded} module(s) loaded.";
     }
 
+    private ModuleProcessHost? CreateFilesHost()
+    {
+        if (!_loaded.TryGetValue("files", out var module))
+        {
+            return null;
+        }
+
+        return new ModuleProcessHost(module.Manifest.Entry, module.Directory, "serve");
+    }
+
     private async Task RefreshAsync()
     {
         if (IsBusy)
@@ -118,6 +136,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 Devices.Add(device);
             }
 
+            Files.SelectDefaultDevice();
+
             Status = devices.Count == 0
                 ? "No devices. Connect a phone with USB debugging on."
                 : $"{devices.Count} device(s) found.";
@@ -131,6 +151,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
             IsBusy = false;
         }
     }
+
+    public void Dispose() => Files.Dispose();
 
     private void Set<T>(ref T field, T value, [CallerMemberName] string? name = null)
     {
