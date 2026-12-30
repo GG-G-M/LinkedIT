@@ -1,0 +1,11 @@
+{
+  "id": "clipboard",
+  "name": "Clipboard",
+  "apiVersion": 1,
+  "requires": ["clipboard"],
+  "provides": [
+    "rpc.command:clipboard.get",
+    "rpc.command:clipboard.set"
+  ],
+  "entry": "LinkedIT.Modules.Clipboard.exe"
+}

@@ -101,9 +101,13 @@ public sealed class ModuleProcessHostTests
         var results = new ModuleLoader().Discover(root);
 
         Assert.Contains(results, r => r.IsValid && r.Manifest!.Id == "files");
+        Assert.Contains(results, r => r.IsValid && r.Manifest!.Id == "clipboard");
         Assert.Contains(results, r => r.IsValid && r.Manifest!.Id == "example");
 
         var files = Assert.Single(results, r => r.Path.EndsWith("files", StringComparison.OrdinalIgnoreCase));
         Assert.Equal("LinkedIT.Modules.Files.exe", files.Manifest!.Entry);
+
+        var clipboard = Assert.Single(results, r => r.Path.EndsWith("clipboard", StringComparison.OrdinalIgnoreCase));
+        Assert.Equal("LinkedIT.Modules.Clipboard.exe", clipboard.Manifest!.Entry);
     }
 }

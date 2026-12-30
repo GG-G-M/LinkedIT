@@ -89,7 +89,7 @@ internal static class Program
         var localPath = RequiredString(parameters, "localPath");
         var remotePath = RequiredString(parameters, "remotePath");
 
-        if (!File.Exists(localPath))
+        if (!File.Exists(localPath) && !Directory.Exists(localPath))
         {
             throw new InvalidOperationException($"local file not found: {localPath}");
         }

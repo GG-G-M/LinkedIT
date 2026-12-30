@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>LinkedIT.Modules.Clipboard</AssemblyName>
+    <RootNamespace>LinkedIT.Modules.Clipboard</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LinkedIT.Core\LinkedIT.Core.csproj" />
+    <ProjectReference Include="..\LinkedIT.Transport\LinkedIT.Transport.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\modules\clipboard\clipboard-bridge.dex"
+                      LogicalName="clipboard-bridge.dex" />
+  </ItemGroup>
+
+</Project>

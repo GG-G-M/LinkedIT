@@ -5,10 +5,14 @@ namespace LinkedIT.App.ViewModels;
 /// <summary>Minimal async ICommand so the shell needs no MVVM package.</summary>
 public sealed class AsyncRelayCommand : ICommand
 {
-    private readonly Func<Task> _execute;
+    private readonly Func<object?, Task> _execute;
     private bool _running;
 
-    public AsyncRelayCommand(Func<Task> execute)
+    public AsyncRelayCommand(Func<Task> execute) : this(_ => execute())
+    {
+    }
+
+    public AsyncRelayCommand(Func<object?, Task> execute)
     {
         _execute = execute;
     }
@@ -29,7 +33,7 @@ public sealed class AsyncRelayCommand : ICommand
 
         try
         {
-            await _execute();
+            await _execute(parameter);
         }
         finally
         {

@@ -17,6 +17,9 @@
     <ProjectReference Include="..\LinkedIT.Modules.Files\LinkedIT.Modules.Files.csproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
+    <ProjectReference Include="..\LinkedIT.Modules.Clipboard\LinkedIT.Modules.Clipboard.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
   </ItemGroup>
 
   <ItemGroup>
@@ -31,6 +34,15 @@
     </ItemGroup>
     <Copy SourceFiles="@(FilesModuleFiles)"
           DestinationFiles="@(FilesModuleFiles->'$(OutDir)modules\files\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyClipboardModule" AfterTargets="Build">
+    <ItemGroup>
+      <ClipboardModuleFiles Include="..\LinkedIT.Modules.Clipboard\bin\$(Configuration)\net10.0\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ClipboardModuleFiles)"
+          DestinationFiles="@(ClipboardModuleFiles->'$(OutDir)modules\clipboard\%(RecursiveDir)%(Filename)%(Extension)')"
           SkipUnchangedFiles="true" />
   </Target>
 

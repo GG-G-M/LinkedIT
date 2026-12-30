@@ -59,3 +59,14 @@ The **files** module ships with the app under `modules/files/`. Its methods:
 | `files.push` | `serial`, `localPath`, `remotePath` | `{ ok, remotePath }` |
 | `files.pull` | `serial`, `remotePath`, `localPath` | `{ ok, localPath }` |
 | `files.list` | `serial`, `path` | `{ path, entries: [{ name, isDirectory }] }` |
+
+The **clipboard** module ships under `modules/clipboard/` with
+`clipboard-bridge.dex` embedded in the module executable (source in
+`tools/clipboard-helper/ClipboardBridge.java`, rebuilt with its `build.ps1`).
+Its methods:
+
+| Method | Params | Result |
+|---|---|---|
+| `ping` | — | `{ module, apiVersion, protocolVersion }` |
+| `clipboard.set` | `serial`, `text` | `{ ok }` — writes UTF-8 text to the phone clipboard as the adb shell user; Gboard stays the keyboard |
+| `clipboard.get` | `serial` | `{ ok, text }`, or an error when Android blocks background reads (Android 10+; Android 17 answers `DENIED` unless the phone app is in the foreground) |
