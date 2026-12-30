@@ -19,6 +19,11 @@ captures/
 *.apk
 *.aab
 
+# ---- signing / local secrets ----
+*.jks
+*.keystore
+keystore.properties
+
 # ---- misc ----
 *.log
 Thumbs.db

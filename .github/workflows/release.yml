@@ -1,0 +1,159 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version_name }}
+      version_code: ${{ steps.version.outputs.version_code }}
+    steps:
+      - name: Parse tag
+        id: version
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          if [[ ! "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "Release tag must look like vX.Y.Z (got '$tag')." >&2
+            exit 1
+          fi
+          major=$((10#${BASH_REMATCH[1]}))
+          minor=$((10#${BASH_REMATCH[2]}))
+          patch=$((10#${BASH_REMATCH[3]}))
+          if (( minor > 99 || patch > 99 )); then
+            echo "Minor and patch versions must be between 0 and 99." >&2
+            exit 1
+          fi
+          version_code=$((major * 10000 + minor * 100 + patch))
+          if (( version_code < 1 || version_code > 2000000000 )); then
+            echo "Version code out of range: $version_code" >&2
+            exit 1
+          fi
+          echo "version_name=${version}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${version_code}" >> "$GITHUB_OUTPUT"
+          echo "LinkedIT ${version} (versionCode ${version_code})"
+
+  phone:
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.1"
+
+      - name: Decode release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Missing repository secret ANDROID_KEYSTORE_BASE64." >&2
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/linkedit-release.jks"
+
+      - name: Build signed release APK
+        working-directory: phone
+        env:
+          LINKEDIT_KEYSTORE: ${{ runner.temp }}/linkedit-release.jks
+          LINKEDIT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          LINKEDIT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          LINKEDIT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          VERSION_NAME: ${{ needs.meta.outputs.version }}
+          VERSION_CODE: ${{ needs.meta.outputs.version_code }}
+        run: |
+          if [ -z "$LINKEDIT_KEYSTORE_PASSWORD" ] || [ -z "$LINKEDIT_KEY_ALIAS" ] || [ -z "$LINKEDIT_KEY_PASSWORD" ]; then
+            echo "Missing one of ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD." >&2
+            exit 1
+          fi
+          chmod +x ./gradlew
+          ./gradlew :app:assembleRelease --no-daemon --console=plain \
+            "-PversionName=${VERSION_NAME}" "-PversionCode=${VERSION_CODE}"
+          cp app/build/outputs/apk/release/app-release.apk "../LinkedIT-${VERSION_NAME}.apk"
+
+      - name: Verify signature and version
+        env:
+          VERSION_NAME: ${{ needs.meta.outputs.version }}
+          VERSION_CODE: ${{ needs.meta.outputs.version_code }}
+        run: |
+          APK="LinkedIT-${VERSION_NAME}.apk"
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --print-certs "$APK"
+          badging=$("$ANDROID_HOME/build-tools/35.0.1/aapt2" dump badging "$APK")
+          echo "$badging" | head -n 1
+          echo "$badging" | grep -q "versionCode='${VERSION_CODE}'"
+          echo "$badging" | grep -q "versionName='${VERSION_NAME}'"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phone-apk
+          path: LinkedIT-*.apk
+          if-no-files-found: error
+
+  pc:
+    needs: meta
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build solution (builds the modules too)
+        run: dotnet build pc/LinkedIT.sln -c Release --nologo
+
+      - name: Publish Windows build
+        shell: pwsh
+        run: |
+          $version = "${{ needs.meta.outputs.version }}"
+          dotnet publish pc/src/LinkedIT.App/LinkedIT.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish --nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item -Recurse -Force publish\modules -ErrorAction SilentlyContinue
+          Copy-Item -Recurse -Force "pc\src\LinkedIT.App\bin\Release\net10.0-windows\modules" "publish\modules"
+          Compress-Archive -Path publish\* -DestinationPath "LinkedIT-$version-win-x64.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pc-build
+          path: LinkedIT-*-win-x64.zip
+          if-no-files-found: error
+
+  release:
+    needs: [meta, phone, pc]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Build checksums
+        run: |
+          cd artifacts
+          sha256sum LinkedIT-*.apk LinkedIT-*.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "LinkedIT ${GITHUB_REF_NAME#v}" \
+            --generate-notes \
+            artifacts/LinkedIT-*.apk artifacts/LinkedIT-*.zip artifacts/SHA256SUMS.txt
