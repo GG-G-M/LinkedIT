@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#0B1F3A"/>
+  <!-- 2. LIT Badge: bold white LIT on navy, cyan I -->
+  <rect x="119" y="302" width="96" height="420" rx="48" fill="#F8FAFC"/>
+  <rect x="119" y="626" width="250" height="96" rx="48" fill="#F8FAFC"/>
+  <rect x="439" y="302" width="96" height="420" rx="48" fill="#38BDF8"/>
+  <rect x="605" y="302" width="300" height="96" rx="48" fill="#F8FAFC"/>
+  <rect x="707" y="302" width="96" height="420" rx="48" fill="#F8FAFC"/>
+</svg>

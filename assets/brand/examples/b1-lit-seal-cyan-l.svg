@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <!-- B1. LIT Circle Seal: cyan L, plain white IT -->
+  <circle cx="512" cy="512" r="340" fill="#0B1F3A"/>
+  <rect x="271" y="392" width="64" height="240" rx="32" fill="#38BDF8"/>
+  <rect x="271" y="568" width="150" height="64" rx="32" fill="#38BDF8"/>
+  <rect x="465" y="392" width="64" height="240" rx="32" fill="#F8FAFC"/>
+  <rect x="573" y="392" width="180" height="64" rx="32" fill="#F8FAFC"/>
+  <rect x="631" y="392" width="64" height="240" rx="32" fill="#F8FAFC"/>
+</svg>

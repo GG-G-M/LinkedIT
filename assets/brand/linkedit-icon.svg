@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- LinkedIT official icon: navy squircle, cyan L (Link), plain white IT -->
+  <rect x="132" y="132" width="760" height="760" rx="176" fill="#0B1F3A"/>
+  <rect x="212" y="352" width="76" height="320" rx="38" fill="#38BDF8"/>
+  <rect x="212" y="596" width="190" height="76" rx="38" fill="#38BDF8"/>
+  <rect x="454" y="352" width="76" height="320" rx="38" fill="#F8FAFC"/>
+  <rect x="582" y="352" width="230" height="76" rx="38" fill="#F8FAFC"/>
+  <rect x="659" y="352" width="76" height="320" rx="38" fill="#F8FAFC"/>
+</svg>

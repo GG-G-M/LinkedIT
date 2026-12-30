@@ -9,7 +9,12 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>LinkedIT</AssemblyName>
     <RootNamespace>LinkedIT.App</RootNamespace>
+    <ApplicationIcon>Assets\linkedit.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\linkedit.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\LinkedIT.Core\LinkedIT.Core.csproj" />

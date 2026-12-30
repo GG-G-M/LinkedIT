@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <!-- 3. Tethered LIT: navy letters connected by a cyan link line and three nodes -->
+  <rect x="169" y="362" width="76" height="300" rx="38" fill="#0B1F3A"/>
+  <rect x="169" y="586" width="200" height="76" rx="38" fill="#0B1F3A"/>
+  <rect x="459" y="362" width="76" height="300" rx="38" fill="#0B1F3A"/>
+  <rect x="625" y="362" width="230" height="76" rx="38" fill="#0B1F3A"/>
+  <rect x="702" y="362" width="76" height="300" rx="38" fill="#0B1F3A"/>
+  <line x1="207" y1="512" x2="740" y2="512" stroke="#38BDF8" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="207" cy="512" r="34" fill="#38BDF8"/>
+  <circle cx="497" cy="512" r="34" fill="#38BDF8"/>
+  <circle cx="740" cy="512" r="34" fill="#38BDF8"/>
+</svg>

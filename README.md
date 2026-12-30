@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/brand/linkedit-logo.png" alt="LinkedIT logo" width="160">
+</p>
+
 # LinkedIT
 
 One app for your laptop and one for your phone. Install once, and get the

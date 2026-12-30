@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#0B1F3A"/>
+  <!-- 5. LIT Monoline: white line-drawn L.I.T with cyan dots on navy -->
+  <g fill="none" stroke="#F8FAFC" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 208 382 V 642 H 350"/>
+    <path d="M 486 382 V 642"/>
+    <path d="M 624 382 H 816"/>
+    <path d="M 720 382 V 642"/>
+  </g>
+  <circle cx="416" cy="512" r="26" fill="#38BDF8"/>
+  <circle cx="552" cy="512" r="26" fill="#38BDF8"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <!-- B3. LIT Outline Ring: navy ring, cyan L, plain navy IT -->
+  <circle cx="512" cy="512" r="332" fill="none" stroke="#0B1F3A" stroke-width="48"/>
+  <rect x="284" y="402" width="60" height="220" rx="30" fill="#38BDF8"/>
+  <rect x="284" y="562" width="140" height="60" rx="30" fill="#38BDF8"/>
+  <rect x="468" y="402" width="60" height="220" rx="30" fill="#0B1F3A"/>
+  <rect x="572" y="402" width="168" height="60" rx="30" fill="#0B1F3A"/>
+  <rect x="626" y="402" width="60" height="220" rx="30" fill="#0B1F3A"/>
+</svg>

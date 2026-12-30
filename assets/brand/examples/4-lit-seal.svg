@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <!-- 4. LIT Seal: navy circle badge with white L.I.T and cyan dots -->
+  <circle cx="512" cy="512" r="330" fill="#0B1F3A"/>
+  <rect x="262" y="417" width="52" height="190" rx="26" fill="#F8FAFC"/>
+  <rect x="262" y="555" width="130" height="52" rx="26" fill="#F8FAFC"/>
+  <circle cx="434" cy="512" r="20" fill="#38BDF8"/>
+  <rect x="476" y="417" width="52" height="190" rx="26" fill="#F8FAFC"/>
+  <circle cx="570" cy="512" r="20" fill="#38BDF8"/>
+  <rect x="612" y="417" width="150" height="52" rx="26" fill="#F8FAFC"/>
+  <rect x="661" y="417" width="52" height="190" rx="26" fill="#F8FAFC"/>
+</svg>

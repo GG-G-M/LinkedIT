@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <!-- 1. L.I.T Dots: solid navy letters with cyan link-node separators -->
+  <rect x="167" y="382" width="64" height="260" rx="32" fill="#0B1F3A"/>
+  <rect x="167" y="578" width="170" height="64" rx="32" fill="#0B1F3A"/>
+  <circle cx="401" cy="512" r="28" fill="#38BDF8"/>
+  <rect x="465" y="382" width="64" height="260" rx="32" fill="#0B1F3A"/>
+  <circle cx="593" cy="512" r="28" fill="#38BDF8"/>
+  <rect x="657" y="382" width="200" height="64" rx="32" fill="#0B1F3A"/>
+  <rect x="725" y="382" width="64" height="260" rx="32" fill="#0B1F3A"/>
+</svg>

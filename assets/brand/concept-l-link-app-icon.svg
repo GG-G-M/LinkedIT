@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#0B1F3A"/>
+  <!-- L-Link app icon: white rounded L, cyan link node at the elbow -->
+  <rect x="262" y="204" width="162" height="616" rx="81" fill="#F8FAFC"/>
+  <rect x="262" y="658" width="500" height="162" rx="81" fill="#F8FAFC"/>
+  <circle cx="343" cy="739" r="66" fill="#38BDF8"/>
+</svg>

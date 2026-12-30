@@ -24,7 +24,7 @@ public partial class App : System.Windows.Application
     {
         _tray = new System.Windows.Forms.NotifyIcon
         {
-            Icon = System.Drawing.SystemIcons.Application,
+            Icon = LoadAppIcon() ?? System.Drawing.SystemIcons.Application,
             Text = "LinkedIT",
             Visible = true
         };
@@ -36,6 +36,19 @@ public partial class App : System.Windows.Application
 
         _tray.ContextMenuStrip = menu;
         _tray.DoubleClick += (_, _) => ShowMainWindow();
+    }
+
+    private static System.Drawing.Icon? LoadAppIcon()
+    {
+        try
+        {
+            var exePath = Environment.ProcessPath;
+            return exePath is null ? null : System.Drawing.Icon.ExtractAssociatedIcon(exePath);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private void ShowMainWindow()

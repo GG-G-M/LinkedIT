@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <!-- L-Link: a bold rounded L built from two device-like bars joined by a cyan link node -->
+  <rect x="277" y="224" width="150" height="576" rx="75" fill="#0B1F3A"/>
+  <rect x="277" y="650" width="470" height="150" rx="75" fill="#0B1F3A"/>
+  <circle cx="352" cy="725" r="62" fill="#38BDF8"/>
+</svg>
