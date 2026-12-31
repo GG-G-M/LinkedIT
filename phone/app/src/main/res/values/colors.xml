@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Neo-Brutalist Editorial tokens — mirror of design/system/tokens.json -->
+    <color name="paper">#F1ECDF</color>
+    <color name="card">#FBF8F1</color>
+    <color name="paper_alt">#E9E2D2</color>
+    <color name="ink">#0B1F3A</color>
+    <color name="ink_soft">#46566C</color>
+    <color name="cyan">#38BDF8</color>
+    <color name="cyan_soft">#D7F1FC</color>
+    <color name="success">#166534</color>
+    <color name="success_soft">#D6F5E3</color>
+    <color name="danger">#B42318</color>
+    <color name="danger_soft">#FEE4E2</color>
+    <color name="divider">#B6AF9F</color>
+    <color name="white">#F8FAFC</color>
     <color name="ic_launcher_background">#0B1F3A</color>
 </resources>

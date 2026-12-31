@@ -1,12 +1,11 @@
 package io.github.gggm.linkedit
 
-import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.view.ViewGroup
-import android.widget.LinearLayout
+import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
@@ -17,17 +16,21 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 /**
- * Minimal phone shell that also checks GitHub Releases for updates and installs
- * the signed APK in place. Interconnectivity features land here next.
+ * Phone home: real device report, honest tool index, and the in-app OTA
+ * updater that checks GitHub Releases and installs the signed APK in place.
  */
 class MainActivity : AppCompatActivity() {
 
+    private enum class StatusKind { INFO, SUCCESS, ERROR }
+
+    private lateinit var scroll: ScrollView
     private lateinit var versionText: TextView
     private lateinit var statusText: TextView
     private lateinit var detailsText: TextView
     private lateinit var progressBar: ProgressBar
-    private lateinit var checkButton: AppCompatButton
-    private lateinit var installButton: AppCompatButton
+    private lateinit var primaryButton: AppCompatButton
+    private lateinit var refreshButton: ImageButton
+    private lateinit var updateCard: View
 
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
@@ -35,6 +38,7 @@ class MainActivity : AppCompatActivity() {
     private var latestRelease: ReleaseInfo? = null
     private var updateFile: File? = null
     private var busy = false
+    private var installedPendingRestart = false
     private var awaitingInstallPermission = false
     private var alive = false
 
@@ -43,17 +47,17 @@ class MainActivity : AppCompatActivity() {
             when (event) {
                 is InstallEvent.Succeeded -> {
                     busy = false
-                    installButton.visibility = View.GONE
+                    installedPendingRestart = true
+                    progressBar.visibility = View.GONE
                     val version = latestRelease?.versionName ?: BuildConfig.VERSION_NAME
-                    setStatus("Update installed. Reopen LinkedIT to use v$version.")
+                    setStatus("Update installed. Reopen LinkedIT to use v$version.", StatusKind.SUCCESS)
+                    refreshActionBar()
                 }
                 is InstallEvent.Failed -> {
                     busy = false
                     progressBar.visibility = View.GONE
-                    installButton.visibility = View.VISIBLE
-                    installButton.isEnabled = true
-                    updateInstallButtonLabel()
-                    setStatus(event.message)
+                    setStatus(event.message, StatusKind.ERROR)
+                    refreshActionBar()
                 }
             }
         }
@@ -61,14 +65,22 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(buildContentView())
+        setContentView(R.layout.activity_main)
+        bindViews()
+        bindDeviceReport()
+
         versionText.text = "Version ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})"
 
-        checkButton.setOnClickListener { checkForUpdates() }
-        installButton.setOnClickListener { onInstallClicked() }
+        primaryButton.setOnClickListener { onPrimaryClicked() }
+        refreshButton.setOnClickListener { checkForUpdates() }
+        findViewById<View>(R.id.tileUpdate).setOnClickListener {
+            scroll.post { scroll.smoothScrollTo(0, updateCard.top) }
+        }
+
         UpdateEvents.listener = installListener
         alive = true
 
+        refreshActionBar()
         checkForUpdates()
     }
 
@@ -76,7 +88,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         if (awaitingInstallPermission && UpdateManager.canInstallPackages(this)) {
             awaitingInstallPermission = false
-            setStatus("Install permission granted. Tap the update button again.")
+            setStatus("Install permission granted. Tap the update button again.", StatusKind.INFO)
         }
     }
 
@@ -87,14 +99,76 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
+    private fun bindViews() {
+        scroll = findViewById(R.id.scroll)
+        versionText = findViewById(R.id.versionText)
+        statusText = findViewById(R.id.statusText)
+        detailsText = findViewById(R.id.detailsText)
+        progressBar = findViewById(R.id.progressBar)
+        primaryButton = findViewById(R.id.primaryButton)
+        refreshButton = findViewById(R.id.refreshButton)
+        updateCard = findViewById(R.id.updateCard)
+    }
+
+    /** Everything here comes straight from Build.* and BuildConfig; nothing is invented. */
+    private fun bindDeviceReport() {
+        val manufacturer = Build.MANUFACTURER
+            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.US) else it.toString() }
+        val model = Build.MODEL
+        val abi = Build.SUPPORTED_ABIS.firstOrNull() ?: "unknown"
+
+        findViewById<TextView>(R.id.stampText).text = "ANDROID ${Build.VERSION.RELEASE}"
+        findViewById<TextView>(R.id.kickerDevice).text = "$manufacturer $model".uppercase(Locale.US)
+        findViewById<TextView>(R.id.deviceNameValue).text = model
+        findViewById<TextView>(R.id.deviceNoteValue).text = manufacturer
+        findViewById<TextView>(R.id.androidValue).text = Build.VERSION.RELEASE
+        findViewById<TextView>(R.id.androidNoteValue).text = "API ${Build.VERSION.SDK_INT}"
+        findViewById<TextView>(R.id.appVersionValue).text = "v${BuildConfig.VERSION_NAME}"
+        findViewById<TextView>(R.id.appBuildValue).text = "build ${BuildConfig.VERSION_CODE}"
+        findViewById<TextView>(R.id.abiValue).text = abi
+    }
+
+    private fun onPrimaryClicked() {
+        if (busy || installedPendingRestart) return
+        if (latestRelease != null) onInstallClicked() else checkForUpdates()
+    }
+
+    private fun refreshActionBar() {
+        refreshButton.isEnabled = !busy && !installedPendingRestart
+        when {
+            installedPendingRestart -> {
+                primaryButton.isEnabled = false
+                primaryButton.text = "REOPEN TO FINISH"
+            }
+            busy -> {
+                primaryButton.isEnabled = false
+                primaryButton.text = "WORKING…"
+            }
+            latestRelease != null -> {
+                primaryButton.isEnabled = true
+                val downloaded = updateFile
+                primaryButton.text = if (downloaded != null && downloaded.exists()) {
+                    "INSTALL UPDATE"
+                } else {
+                    "DOWNLOAD & INSTALL"
+                }
+            }
+            else -> {
+                primaryButton.isEnabled = true
+                primaryButton.text = "CHECK FOR UPDATES"
+            }
+        }
+    }
+
     private fun checkForUpdates() {
-        if (busy) return
+        if (busy || installedPendingRestart) return
         busy = true
-        checkButton.isEnabled = false
-        installButton.visibility = View.GONE
-        progressBar.visibility = View.GONE
+        latestRelease = null
         detailsText.text = ""
-        setStatus("Checking for updates...")
+        detailsText.visibility = View.GONE
+        progressBar.visibility = View.GONE
+        setStatus("Checking for updates...", StatusKind.INFO)
+        refreshActionBar()
 
         worker.execute {
             try {
@@ -102,34 +176,32 @@ class MainActivity : AppCompatActivity() {
                 main.post {
                     if (!alive) return@post
                     busy = false
-                    checkButton.isEnabled = true
                     if (release.versionCode > BuildConfig.VERSION_CODE) {
                         latestRelease = release
                         updateFile = null
-                        setStatus("Update available: v${release.versionName}")
+                        setStatus("Update available: v${release.versionName}", StatusKind.INFO)
                         detailsText.text = summaryFor(release)
-                        installButton.visibility = View.VISIBLE
-                        installButton.isEnabled = true
-                        updateInstallButtonLabel()
+                        detailsText.visibility = View.VISIBLE
                     } else {
                         latestRelease = null
                         updateFile = null
-                        setStatus("You're on the latest version (v${BuildConfig.VERSION_NAME}).")
+                        setStatus("You're on the latest version (v${BuildConfig.VERSION_NAME}).", StatusKind.SUCCESS)
                     }
+                    refreshActionBar()
                 }
             } catch (e: UpdateException) {
                 main.post {
                     if (!alive) return@post
                     busy = false
-                    checkButton.isEnabled = true
-                    setStatus(e.message ?: "Update check failed.")
+                    setStatus(e.message ?: "Update check failed.", StatusKind.ERROR)
+                    refreshActionBar()
                 }
             } catch (e: Exception) {
                 main.post {
                     if (!alive) return@post
                     busy = false
-                    checkButton.isEnabled = true
-                    setStatus("Update check failed: ${e.message ?: "unknown error"}")
+                    setStatus("Update check failed: ${e.message ?: "unknown error"}", StatusKind.ERROR)
+                    refreshActionBar()
                 }
             }
         }
@@ -140,12 +212,12 @@ class MainActivity : AppCompatActivity() {
         val release = latestRelease ?: return
         if (!UpdateManager.canInstallPackages(this)) {
             awaitingInstallPermission = true
-            setStatus("Allow LinkedIT to install updates, then come back and tap the button again.")
+            setStatus("Allow LinkedIT to install updates, then come back and tap the button again.", StatusKind.INFO)
             try {
                 UpdateManager.openInstallPermissionSettings(this)
             } catch (e: Exception) {
                 awaitingInstallPermission = false
-                setStatus("Could not open the install permission screen.")
+                setStatus("Could not open the install permission screen.", StatusKind.ERROR)
             }
             return
         }
@@ -160,12 +232,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun startDownload(release: ReleaseInfo) {
         busy = true
-        installButton.isEnabled = false
-        installButton.visibility = View.GONE
         progressBar.isIndeterminate = false
         progressBar.progress = 0
         progressBar.visibility = View.VISIBLE
-        setStatus("Downloading v${release.versionName}... 0%")
+        setStatus("Downloading v${release.versionName}... 0%", StatusKind.INFO)
+        refreshActionBar()
 
         worker.execute {
             try {
@@ -175,15 +246,21 @@ class MainActivity : AppCompatActivity() {
                         progressBar.visibility = View.VISIBLE
                         if (percent < 0) {
                             progressBar.isIndeterminate = true
-                            setStatus("Downloading v${release.versionName}...")
+                            setStatus("Downloading v${release.versionName}...", StatusKind.INFO)
                         } else {
                             progressBar.isIndeterminate = false
                             progressBar.progress = percent
-                            setStatus("Downloading v${release.versionName}... $percent%")
+                            setStatus("Downloading v${release.versionName}... $percent%", StatusKind.INFO)
                         }
                     }
                 }
-                main.post { if (alive) setStatus("Verifying the update...") }
+                main.post {
+                    if (alive) {
+                        progressBar.isIndeterminate = true
+                        progressBar.visibility = View.VISIBLE
+                        setStatus("Verifying the update...", StatusKind.INFO)
+                    }
+                }
                 UpdateManager.verifyChecksum(release.checksumsUrl, file)
                 main.post {
                     if (!alive) return@post
@@ -196,20 +273,16 @@ class MainActivity : AppCompatActivity() {
                     if (!alive) return@post
                     busy = false
                     progressBar.visibility = View.GONE
-                    installButton.visibility = View.VISIBLE
-                    installButton.isEnabled = true
-                    updateInstallButtonLabel()
-                    setStatus(e.message ?: "Download failed.")
+                    setStatus(e.message ?: "Download failed.", StatusKind.ERROR)
+                    refreshActionBar()
                 }
             } catch (e: Exception) {
                 main.post {
                     if (!alive) return@post
                     busy = false
                     progressBar.visibility = View.GONE
-                    installButton.visibility = View.VISIBLE
-                    installButton.isEnabled = true
-                    updateInstallButtonLabel()
-                    setStatus("Download failed: ${e.message ?: "unknown error"}")
+                    setStatus("Download failed: ${e.message ?: "unknown error"}", StatusKind.ERROR)
+                    refreshActionBar()
                 }
             }
         }
@@ -218,32 +291,39 @@ class MainActivity : AppCompatActivity() {
     private fun startInstall(file: File, release: ReleaseInfo) {
         busy = true
         progressBar.visibility = View.GONE
-        installButton.visibility = View.GONE
-        setStatus("Installing v${release.versionName}...")
+        setStatus("Installing v${release.versionName}...", StatusKind.INFO)
+        refreshActionBar()
         try {
             UpdateManager.installApk(applicationContext, file)
         } catch (e: UpdateException) {
             busy = false
-            installButton.visibility = View.VISIBLE
-            installButton.isEnabled = true
-            updateInstallButtonLabel()
-            setStatus(e.message ?: "Could not start the install.")
+            setStatus(e.message ?: "Could not start the install.", StatusKind.ERROR)
+            refreshActionBar()
         } catch (e: Exception) {
             busy = false
-            installButton.visibility = View.VISIBLE
-            installButton.isEnabled = true
-            updateInstallButtonLabel()
-            setStatus("Could not start the install: ${e.message ?: "unknown error"}")
+            setStatus("Could not start the install: ${e.message ?: "unknown error"}", StatusKind.ERROR)
+            refreshActionBar()
         }
     }
 
-    private fun updateInstallButtonLabel() {
-        val file = updateFile
-        installButton.text = if (file != null && file.exists()) "Install update" else "Download and install"
-    }
-
-    private fun setStatus(message: String) {
+    private fun setStatus(message: String, kind: StatusKind) {
         statusText.text = message
+        statusText.setBackgroundResource(
+            when (kind) {
+                StatusKind.INFO -> R.drawable.bg_status_info
+                StatusKind.SUCCESS -> R.drawable.bg_status_success
+                StatusKind.ERROR -> R.drawable.bg_status_error
+            }
+        )
+        statusText.setTextColor(
+            getColor(
+                when (kind) {
+                    StatusKind.INFO -> R.color.ink
+                    StatusKind.SUCCESS -> R.color.success
+                    StatusKind.ERROR -> R.color.danger
+                }
+            )
+        )
     }
 
     private fun summaryFor(release: ReleaseInfo): String = buildString {
@@ -255,53 +335,5 @@ class MainActivity : AppCompatActivity() {
             if (isNotEmpty()) append("\n\n")
             append(notes.take(700))
         }
-    }
-
-    private fun buildContentView(): View {
-        val density = resources.displayMetrics.density
-        fun dp(value: Int) = (value * density).toInt()
-
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(24), dp(32), dp(24), dp(24))
-        }
-
-        val title = TextView(this).apply {
-            text = "LinkedIT"
-            textSize = 28f
-            setTypeface(typeface, Typeface.BOLD)
-        }
-        versionText = TextView(this).apply { textSize = 14f }
-        statusText = TextView(this).apply { textSize = 16f }
-        detailsText = TextView(this).apply { textSize = 14f }
-        progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            max = 100
-            visibility = View.GONE
-        }
-        checkButton = AppCompatButton(this).apply { text = "Check for updates" }
-        installButton = AppCompatButton(this).apply {
-            text = "Download and install"
-            visibility = View.GONE
-        }
-
-        root.addView(title)
-        root.addView(versionText)
-        root.addView(statusText, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            topMargin = dp(24)
-        })
-        root.addView(detailsText, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            topMargin = dp(12)
-        })
-        root.addView(progressBar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            topMargin = dp(16)
-        })
-        root.addView(checkButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            topMargin = dp(24)
-        })
-        root.addView(installButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            topMargin = dp(8)
-        })
-
-        return ScrollView(this).apply { addView(root) }
     }
 }
