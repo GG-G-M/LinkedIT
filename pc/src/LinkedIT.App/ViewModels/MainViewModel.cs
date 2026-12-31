@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using LinkedIT.Core;
@@ -9,13 +10,19 @@ using LinkedIT.Transport;
 namespace LinkedIT.App.ViewModels;
 
 /// <summary>One row in the modules list.</summary>
-public sealed record ModuleRow(string Id, string Name, string Detail, bool Ok);
+public sealed record ModuleRow(string Id, string Name, string Detail, bool Ok)
+{
+    public string Status => Ok ? "OK" : "FAIL";
+}
 
-/// <summary>One sidebar destination.</summary>
-public sealed record NavItem(string Key, string Title, string Icon);
+/// <summary>One top navigation destination (numbered like the Neo-Brutalist index).</summary>
+public sealed record NavItem(string Key, string Title, string Icon, string Number);
 
 /// <summary>One planned module shown in the sidebar and dashboard.</summary>
 public sealed record RoadmapItem(string Name, string Icon, string Phase);
+
+/// <summary>One real entry in The Wire (activity log).</summary>
+public sealed record ActivityRow(string Time, string Tag, string Text, string Detail, bool Highlight);
 
 public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 {
@@ -28,6 +35,8 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     private string _moduleSummary = "No modules found.";
     private bool _isBusy;
     private NavItem? _selectedNav;
+    private string? _lastDeviceSignature;
+    private const int MaxActivityRows = 8;
 
     public MainViewModel()
     {
@@ -36,9 +45,9 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 
         NavItems =
         [
-            new NavItem("dashboard", "Dashboard", "\uE80F"),
-            new NavItem("files", "Files", "\uE8B7"),
-            new NavItem("clipboard", "Clipboard", "\uE77F")
+            new NavItem("dashboard", "Dashboard", "\uE80F", "01"),
+            new NavItem("files", "Files", "\uE8B7", "02"),
+            new NavItem("clipboard", "Clipboard", "\uE77F", "03")
         ];
 
         Upcoming =
@@ -58,9 +67,19 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         LoadModules();
         Files = new FilesViewModel(Devices, CreateFilesHost);
         Clipboard = new ClipboardViewModel(Devices, CreateClipboardHost);
+        Files.ActivityLogged += (message, detail, isError) =>
+            LogActivity("FILE", message, detail, highlight: !isError);
+        Clipboard.ActivityLogged += (message, detail, isError) =>
+            LogActivity("CLIP", message, detail, highlight: !isError);
+
+        LogActivity("SYS", $"LinkedIT {AppVersion} started", ModuleSummary, highlight: false);
         SelectedNav = NavItems[0];
         _ = RefreshAsync();
     }
+
+    public ObservableCollection<ActivityRow> Activity { get; } = [];
+
+    public bool HasNoActivity => Activity.Count == 0;
 
     public ObservableCollection<DeviceInfo> Devices { get; } = [];
 
@@ -89,12 +108,15 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
             OnPropertyChanged(nameof(IsDashboardVisible));
             OnPropertyChanged(nameof(IsFilesVisible));
             OnPropertyChanged(nameof(IsClipboardVisible));
+            OnPropertyChanged(nameof(IsModuleViewVisible));
             OnPropertyChanged(nameof(PageTitle));
             OnPropertyChanged(nameof(PageSubtitle));
         }
     }
 
     public bool IsDashboardVisible => SelectedNav?.Key == "dashboard";
+
+    public bool IsModuleViewVisible => !IsDashboardVisible;
 
     public bool IsFilesVisible => SelectedNav?.Key == "files";
 
@@ -139,6 +161,101 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     public string DeviceSummary => Devices.Count == 0
         ? "No devices"
         : $"{Devices.Count} device{(Devices.Count == 1 ? string.Empty : "s")} connected";
+
+    public string AppVersion
+    {
+        get
+        {
+            var informational = typeof(MainViewModel).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+            if (!string.IsNullOrWhiteSpace(informational))
+            {
+                var plus = informational.IndexOf('+');
+                return plus >= 0 ? informational[..plus] : informational;
+            }
+
+            return typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
+        }
+    }
+
+    public string IssueLine => $"Issue {AppVersion} — Windows x64 + Android · Protocol v1";
+
+    public string IssueDateLine =>
+        $"{DateTime.Now:dddd, d MMMM yyyy} · One PC, one phone, zero cables in your way";
+
+    public string LiveStampText => Devices.Count switch
+    {
+        0 => "NO DEVICE",
+        1 => "LIVE · 1 DEVICE",
+        _ => $"LIVE · {Devices.Count} DEVICES"
+    };
+
+    public string ConnectedDeviceHeadline
+    {
+        get
+        {
+            if (Devices.Count == 0)
+            {
+                return "No device";
+            }
+
+            var device = Devices[0];
+            return string.IsNullOrWhiteSpace(device.Model) ? device.Serial : device.Model;
+        }
+    }
+
+    public string ConnectedDeviceNote
+    {
+        get
+        {
+            if (Devices.Count == 0)
+            {
+                return "Plug in a phone with USB debugging on, then refresh.";
+            }
+
+            var device = Devices[0];
+            var state = device.State switch
+            {
+                "device" => "adb authorized",
+                "unauthorized" => "waiting for authorization",
+                "offline" => "offline",
+                _ => $"adb state: {device.State}"
+            };
+            return $"{state} · {device.Serial}";
+        }
+    }
+
+    public string DeviceKicker => Devices.Count == 0
+        ? "No device attached"
+        : $"{ConnectedDeviceHeadline} · {(Devices[0].State == "device" ? "adb authorized" : Devices[0].State)}";
+
+    public string ModuleStateText =>
+        $"{LoadedModuleCount} live · {Math.Max(0, Modules.Count - LoadedModuleCount)} failed";
+
+    private void LogActivity(string tag, string text, string detail, bool highlight)
+    {
+        Activity.Insert(0, new ActivityRow(DateTime.Now.ToString("HH:mm"), tag, text, detail, highlight));
+
+        while (Activity.Count > MaxActivityRows)
+        {
+            Activity.RemoveAt(Activity.Count - 1);
+        }
+
+        OnPropertyChanged(nameof(HasNoActivity));
+    }
+
+    public string DeviceCountText => Devices.Count switch
+    {
+        0 => "None",
+        1 => "1 device",
+        _ => $"{Devices.Count} devices"
+    };
+
+    public int LoadedModuleCount => Modules.Count(module => module.Ok);
+
+    public string ModuleCountText => $"{LoadedModuleCount} of {Modules.Count}";
+
+    public bool HasNoModules => Modules.Count == 0;
 
     public string AdbPath => _adb.AdbPath;
 
@@ -204,6 +321,11 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         ModuleSummary = loaded == 0
             ? "No valid modules found."
             : $"{loaded} module(s) loaded.";
+
+        OnPropertyChanged(nameof(LoadedModuleCount));
+        OnPropertyChanged(nameof(ModuleCountText));
+        OnPropertyChanged(nameof(HasNoModules));
+        OnPropertyChanged(nameof(ModuleStateText));
     }
 
     private ModuleProcessHost? CreateFilesHost()
@@ -253,10 +375,29 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
             OnPropertyChanged(nameof(HasDevices));
             OnPropertyChanged(nameof(HasNoDevices));
             OnPropertyChanged(nameof(DeviceSummary));
+            OnPropertyChanged(nameof(LiveStampText));
+            OnPropertyChanged(nameof(ConnectedDeviceHeadline));
+            OnPropertyChanged(nameof(ConnectedDeviceNote));
+            OnPropertyChanged(nameof(DeviceKicker));
+            OnPropertyChanged(nameof(DeviceCountText));
 
             Status = devices.Count == 0
                 ? "No devices. Connect a phone with USB debugging on."
                 : $"{devices.Count} device(s) found.";
+
+            var signature = string.Join("|", devices.Select(d => $"{d.Serial}:{d.State}:{d.Model}"));
+            if (!string.Equals(signature, _lastDeviceSignature, StringComparison.Ordinal))
+            {
+                _lastDeviceSignature = signature;
+                if (devices.Count == 0)
+                {
+                    LogActivity("LINK", "No device attached", "Waiting for a phone with USB debugging on", highlight: false);
+                }
+                else
+                {
+                    LogActivity("LINK", $"{ConnectedDeviceHeadline} attached", ConnectedDeviceNote, highlight: true);
+                }
+            }
         }
         catch (Exception ex)
         {
@@ -264,6 +405,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
             OnPropertyChanged(nameof(HasDevices));
             OnPropertyChanged(nameof(HasNoDevices));
             OnPropertyChanged(nameof(DeviceSummary));
+            LogActivity("SYS", "adb refresh failed", ex.Message, highlight: false);
         }
         finally
         {

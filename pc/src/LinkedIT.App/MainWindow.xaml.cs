@@ -24,10 +24,10 @@ public partial class MainWindow : Window
     private const string PcEntryFormat = "LinkedIT.PcEntries";
     private const string PhoneEntryFormat = "LinkedIT.PhoneEntries";
 
-    private static readonly Brush DropIdleBorder = Frozen(Color.FromRgb(0xE2, 0xE8, 0xF0));
-    private static readonly Brush DropIdleBackground = Frozen(Colors.White);
-    private static readonly Brush DropActiveBorder = Frozen(Color.FromRgb(0x3B, 0x82, 0xF6));
-    private static readonly Brush DropActiveBackground = Frozen(Color.FromRgb(0xEF, 0xF6, 0xFF));
+    private static readonly Brush DropIdleBorder = Frozen(Color.FromRgb(0x0B, 0x1F, 0x3A));
+    private static readonly Brush DropIdleBackground = Frozen(Color.FromRgb(0xFB, 0xF8, 0xF1));
+    private static readonly Brush DropActiveBorder = Frozen(Color.FromRgb(0x38, 0xBD, 0xF8));
+    private static readonly Brush DropActiveBackground = Frozen(Color.FromRgb(0xD7, 0xF1, 0xFC));
 
     private Point _pcDragOrigin;
     private Point _phoneDragOrigin;

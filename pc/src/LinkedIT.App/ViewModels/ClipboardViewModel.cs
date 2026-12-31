@@ -112,6 +112,9 @@ public sealed class ClipboardViewModel : INotifyPropertyChanged, IDisposable
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
+    /// <summary>Raised when a clipboard action finishes: (message, direction, isError).</summary>
+    public event Action<string, string, bool>? ActivityLogged;
+
     public void SelectDefaultDevice()
     {
         var current = SelectedDevice;
@@ -174,10 +177,12 @@ public sealed class ClipboardViewModel : INotifyPropertyChanged, IDisposable
             SetSendStatus(
                 $"Sent at {DateTime.Now:HH:mm}. Paste on the phone — Gboard stays your keyboard.",
                 isError: false);
+            ActivityLogged?.Invoke(SendStatus, "PC → Phone", false);
         }
         catch (Exception ex)
         {
             SetSendStatus($"Couldn't send: {ex.Message}", isError: true);
+            ActivityLogged?.Invoke(SendStatus, "PC → Phone", true);
         }
         finally
         {
@@ -221,10 +226,12 @@ public sealed class ClipboardViewModel : INotifyPropertyChanged, IDisposable
                     ? "The phone clipboard is empty."
                     : $"Read at {DateTime.Now:HH:mm}. Press 'Copy to PC' to use it.",
                 isError: false);
+            ActivityLogged?.Invoke(ReadStatus, "Phone → PC", false);
         }
         catch (Exception ex)
         {
             SetReadStatus(ex.Message, isError: true);
+            ActivityLogged?.Invoke(ReadStatus, "Phone → PC", true);
         }
         finally
         {
@@ -245,10 +252,12 @@ public sealed class ClipboardViewModel : INotifyPropertyChanged, IDisposable
         {
             System.Windows.Clipboard.SetText(IncomingText);
             SetReadStatus("Copied to your PC clipboard.", isError: false);
+            ActivityLogged?.Invoke(ReadStatus, "Phone → PC", false);
         }
         catch (Exception ex)
         {
             SetReadStatus($"Couldn't copy to the PC clipboard: {ex.Message}", isError: true);
+            ActivityLogged?.Invoke(ReadStatus, "Phone → PC", true);
         }
     }
 

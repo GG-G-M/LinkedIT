@@ -1,14 +1,15 @@
-﻿<Window x:Class="LinkedIT.App.MainWindow"
+<Window x:Class="LinkedIT.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="LinkedIT"
         Icon="pack://application:,,,/Assets/linkedit.ico"
-        Height="800"
-        Width="1230"
+        Height="900"
+        Width="1440"
         MinHeight="660"
         MinWidth="1020"
-        Background="#F3F6FB"
-        FontFamily="Segoe UI"
+        Background="{DynamicResource PaperBrush}"
+        Foreground="{DynamicResource InkBrush}"
+        FontFamily="{DynamicResource InterFont}"
         WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
@@ -16,626 +17,556 @@
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
-        <LinearGradientBrush x:Key="SidebarBrush" StartPoint="0,0" EndPoint="0.35,1">
-            <GradientStop Color="#0B1F4B" Offset="0" />
-            <GradientStop Color="#123B7A" Offset="0.62" />
-            <GradientStop Color="#0F2D5C" Offset="1" />
-        </LinearGradientBrush>
-
-        <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="White" />
-            <Setter Property="BorderBrush" Value="#E2E8F0" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="14" />
-            <Setter Property="Padding" Value="20" />
-        </Style>
-
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Background" Value="#2563EB" />
-            <Setter Property="Foreground" Value="White" />
-            <Setter Property="Padding" Value="16,8" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                CornerRadius="8"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#1D4ED8" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#1E40AF" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.55" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="SecondaryButton" TargetType="Button">
-            <Setter Property="Background" Value="White" />
-            <Setter Property="Foreground" Value="#1E293B" />
-            <Setter Property="BorderBrush" Value="#CBD5E1" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="14,7" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#F1F5F9" />
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#94A3B8" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#E2E8F0" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.55" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="SmallButton"
-               TargetType="Button"
-               BasedOn="{StaticResource SecondaryButton}">
-            <Setter Property="Padding" Value="10,5" />
-            <Setter Property="FontSize" Value="12" />
-        </Style>
-
-        <Style x:Key="QuickChip" TargetType="Button">
-            <Setter Property="Background" Value="#F1F5F9" />
-            <Setter Property="Foreground" Value="#334155" />
-            <Setter Property="FontSize" Value="11" />
-            <Setter Property="Padding" Value="10,4" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                CornerRadius="11"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#E2E8F0" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#CBD5E1" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="ModuleCardButton" TargetType="Button">
-            <Setter Property="Background" Value="White" />
-            <Setter Property="BorderBrush" Value="#E2E8F0" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="18" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="VerticalContentAlignment" Value="Stretch" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="14"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#F8FAFF" />
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B82F6" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#EFF6FF" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="InputBox" TargetType="TextBox">
-            <Setter Property="Padding" Value="10,7" />
-            <Setter Property="BorderBrush" Value="#CBD5E1" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Background" Value="White" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-        </Style>
-
-        <Style x:Key="FieldLabel" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#475569" />
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="0,0,10,8" />
-        </Style>
-
-        <Style x:Key="NavItemStyle" TargetType="ListBoxItem">
-            <Setter Property="Margin" Value="10,2" />
-            <Setter Property="Padding" Value="12,10" />
-            <Setter Property="Foreground" Value="#CBD5E1" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="Bg"
-                                Background="Transparent"
-                                CornerRadius="9"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bg" Property="Background" Value="#1FFFFFFF" />
-                            </Trigger>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bg" Property="Background" Value="#FF2563EB" />
-                                <Setter Property="Foreground" Value="White" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="FileItemStyle" TargetType="ListViewItem">
-            <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="Margin" Value="0,1" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ListViewItem">
-                        <Border x:Name="Bd"
-                                Background="Transparent"
-                                BorderBrush="Transparent"
-                                BorderThickness="1"
-                                CornerRadius="6"
-                                Padding="8,6">
-                            <ContentPresenter />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#F1F5F9" />
-                            </Trigger>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#DBEAFE" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#93C5FD" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <DataTemplate x:Key="FileRowTemplate">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="26" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0"
                            Text="{Binding Glyph}"
-                           FontFamily="Segoe MDL2 Assets"
+                           FontFamily="{DynamicResource IconFont}"
                            FontSize="15"
-                           Foreground="#2563EB"
+                           Foreground="{DynamicResource InkBrush}"
                            VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1"
                            Text="{Binding Name}"
+                           FontFamily="{DynamicResource InterSemiBoldFont}"
                            FontSize="13"
-                           Foreground="#0F172A"
+                           Foreground="{DynamicResource InkBrush}"
                            TextTrimming="CharacterEllipsis"
                            VerticalAlignment="Center"
                            ToolTip="{Binding Path}" />
                 <TextBlock Grid.Column="2"
                            Text="{Binding Detail}"
-                           FontSize="11"
-                           Foreground="#94A3B8"
+                           FontFamily="{DynamicResource MonoFont}"
+                           FontSize="10.5"
                            Margin="10,0,0,0"
-                           VerticalAlignment="Center" />
+                           VerticalAlignment="Center">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource InkSoftBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListViewItem}}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
             </Grid>
         </DataTemplate>
     </Window.Resources>
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="236" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-        <!-- Sidebar -->
-        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
-            <DockPanel LastChildFill="True">
-                <StackPanel DockPanel.Dock="Top" Margin="20,24,20,16">
-                    <StackPanel Orientation="Horizontal">
-                        <Border Width="36" Height="36" CornerRadius="10" Background="#3B82F6">
-                            <TextBlock Text="&#xE895;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="18"
-                                       Foreground="White"
-                                       HorizontalAlignment="Center"
+        <!-- Masthead: B2 logo, issue meta, live stamp, numbered top nav -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource PaperBrush}"
+                BorderBrush="{DynamicResource InkBrush}"
+                BorderThickness="0,0,0,3"
+                Padding="34,14,34,10">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- B2 LIT Squircle Badge (vector from assets/brand/linkedit-icon.svg) -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Viewbox Width="44" Height="44">
+                            <Canvas Width="1024" Height="1024">
+                                <Rectangle Canvas.Left="132" Canvas.Top="132" Width="760" Height="760" RadiusX="176" RadiusY="176" Fill="{DynamicResource InkBrush}" />
+                                <Rectangle Canvas.Left="212" Canvas.Top="352" Width="76" Height="320" RadiusX="38" RadiusY="38" Fill="{DynamicResource CyanBrush}" />
+                                <Rectangle Canvas.Left="212" Canvas.Top="596" Width="190" Height="76" RadiusX="38" RadiusY="38" Fill="{DynamicResource CyanBrush}" />
+                                <Rectangle Canvas.Left="454" Canvas.Top="352" Width="76" Height="320" RadiusX="38" RadiusY="38" Fill="#F8FAFC" />
+                                <Rectangle Canvas.Left="582" Canvas.Top="352" Width="230" Height="76" RadiusX="38" RadiusY="38" Fill="#F8FAFC" />
+                                <Rectangle Canvas.Left="659" Canvas.Top="352" Width="76" Height="320" RadiusX="38" RadiusY="38" Fill="#F8FAFC" />
+                            </Canvas>
+                        </Viewbox>
+                        <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="LINKED"
+                                       FontFamily="{DynamicResource InterBlackFont}"
+                                       FontSize="30"
+                                       Foreground="{DynamicResource InkBrush}"
                                        VerticalAlignment="Center" />
-                        </Border>
-                        <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="LinkedIT"
-                                       FontSize="20"
-                                       FontWeight="SemiBold"
-                                       Foreground="White" />
-                            <TextBlock Text="laptop ↔ phone"
-                                       FontSize="11"
-                                       Foreground="#93C5FD" />
+                            <TextBlock Text="IT"
+                                       FontFamily="{DynamicResource InterBlackFont}"
+                                       FontSize="30"
+                                       Foreground="{DynamicResource CyanBrush}"
+                                       VerticalAlignment="Center">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect BlurRadius="0" ShadowDepth="2" Direction="315" Color="#0B1F3A" Opacity="1" />
+                                </TextBlock.Effect>
+                            </TextBlock>
                         </StackPanel>
                     </StackPanel>
-                </StackPanel>
 
-                <TextBlock DockPanel.Dock="Bottom"
-                           Text="adb transport · v0.1"
-                           FontSize="10"
-                           Foreground="#64748B"
-                           Margin="20,0,20,16" />
-
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel>
-                        <TextBlock Text="MODULES"
-                                   FontSize="10"
-                                   FontWeight="SemiBold"
-                                   Foreground="#64748B"
-                                   Margin="22,8,20,6" />
-
-                        <ListBox ItemsSource="{Binding NavItems}"
-                                 SelectedItem="{Binding SelectedNav, Mode=TwoWay}"
-                                 Background="Transparent"
-                                 BorderThickness="0"
-                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                 ItemContainerStyle="{StaticResource NavItemStyle}">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding Icon}"
-                                                   FontFamily="Segoe MDL2 Assets"
-                                                   FontSize="16"
-                                                   VerticalAlignment="Center" />
-                                        <TextBlock Text="{Binding Title}"
-                                                   FontSize="14"
-                                                   Margin="12,0,0,0"
-                                                   VerticalAlignment="Center" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-
-                        <TextBlock Text="COMING SOON"
-                                   FontSize="10"
-                                   FontWeight="SemiBold"
-                                   Foreground="#64748B"
-                                   Margin="22,24,20,6" />
-
-                        <ItemsControl ItemsSource="{Binding Upcoming}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid Margin="22,5,16,5">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Icon}"
-                                                       FontFamily="Segoe MDL2 Assets"
-                                                       FontSize="14"
-                                                       Foreground="#64748B"
-                                                       VerticalAlignment="Center" />
-                                            <TextBlock Text="{Binding Name}"
-                                                       FontSize="12.5"
-                                                       Foreground="#94A3B8"
-                                                       Margin="12,0,0,0"
-                                                       VerticalAlignment="Center" />
-                                        </StackPanel>
-                                        <TextBlock Text="{Binding Phase}"
-                                                   FontSize="10"
-                                                   Foreground="#64748B"
-                                                   HorizontalAlignment="Right"
-                                                   VerticalAlignment="Center" />
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="28,0,16,0">
+                        <TextBlock Text="{Binding IssueLine}"
+                                   FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource InkBrush}"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding IssueDateLine}"
+                                   FontFamily="{DynamicResource MonoFont}"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource InkSoftBrush}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,2,0,0" />
                     </StackPanel>
-                </ScrollViewer>
-            </DockPanel>
+
+                    <Border Grid.Column="2"
+                            Background="{DynamicResource CyanBrush}"
+                            BorderBrush="{DynamicResource InkBrush}"
+                            BorderThickness="2.5"
+                            Padding="12,7"
+                            VerticalAlignment="Center"
+                            Margin="0,0,8,0"
+                            Effect="{StaticResource HardShadowInkSmall}">
+                        <Border.RenderTransform>
+                            <RotateTransform Angle="-2" />
+                        </Border.RenderTransform>
+                        <TextBlock Text="{Binding LiveStampText}"
+                                   FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource InkBrush}" />
+                    </Border>
+                </Grid>
+
+                <ListBox ItemsSource="{Binding NavItems}"
+                         SelectedItem="{Binding SelectedNav, Mode=TwoWay}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Margin="0,10,0,0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                         ItemContainerStyle="{StaticResource NavItemStyle}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Number}"
+                                           FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                           FontSize="10.5"
+                                           Opacity="0.72"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,7,0" />
+                                <TextBlock Text="{Binding Title}"
+                                           FontFamily="{DynamicResource InterExtraBoldFont}"
+                                           FontSize="12"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
         </Border>
 
-        <!-- Main area -->
-        <Grid Grid.Column="1" Margin="28,22,28,16">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-
-            <!-- Header -->
-            <Grid Grid.Row="0" Margin="0,0,0,16">
-                <StackPanel>
-                    <TextBlock Text="{Binding PageTitle}"
-                               FontSize="26"
-                               FontWeight="SemiBold"
-                               Foreground="#0F172A" />
-                    <TextBlock Text="{Binding PageSubtitle}"
-                               FontSize="13"
-                               Foreground="#64748B"
-                               Margin="0,2,0,0" />
-                </StackPanel>
-
-                <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center">
-                    <Border Background="White"
-                            BorderBrush="#E2E8F0"
-                            BorderThickness="1"
-                            CornerRadius="16"
-                            Padding="12,7"
-                            Margin="0,0,8,0">
-                        <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="8" Height="8" Margin="0,0,8,0">
-                                <Ellipse.Style>
-                                    <Style TargetType="Ellipse">
-                                        <Setter Property="Fill" Value="#94A3B8" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding HasDevices}" Value="True">
-                                                <Setter Property="Fill" Value="#22C55E" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Ellipse.Style>
-                            </Ellipse>
-                            <TextBlock Text="{Binding DeviceSummary}"
-                                       FontSize="12"
-                                       Foreground="#334155"
-                                       VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Border>
-                    <Button Content="Refresh"
-                            Command="{Binding RefreshCommand}"
-                            Style="{StaticResource SecondaryButton}" />
-                </StackPanel>
-            </Grid>
-
-            <!-- Dashboard -->
-            <ScrollViewer Grid.Row="1"
-                          VerticalScrollBarVisibility="Auto"
+        <Grid Grid.Row="1">
+            <!-- Dashboard: Neo-Brutalist editorial edition (real data only) -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
                           Visibility="{Binding IsDashboardVisible, Converter={StaticResource BoolToVis}}">
-                <StackPanel Margin="0,0,4,0">
-                    <Border Style="{StaticResource Card}">
+                <Grid Margin="34,0,34,28">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.35*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: device report, headline, specs, CTA, tool index -->
+                    <Border Grid.Column="0" BorderBrush="{DynamicResource InkBrush}" BorderThickness="0,0,3,0" Padding="0,22,30,0">
                         <StackPanel>
-                            <Grid>
-                                <StackPanel>
-                                    <TextBlock Text="Your devices"
-                                               FontSize="16"
-                                               FontWeight="SemiBold"
-                                               Foreground="#0F172A" />
-                                    <TextBlock Text="{Binding Status}"
-                                               FontSize="12"
-                                               Foreground="#64748B"
-                                               Margin="0,2,0,0" />
-                                </StackPanel>
-                                <Button Content="Refresh devices"
-                                        Command="{Binding RefreshCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center" />
-                            </Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{DynamicResource InkBrush}" Padding="7,3,7,2">
+                                    <TextBlock Text="DEVICE REPORT"
+                                               FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                               FontSize="10.5"
+                                               Foreground="{DynamicResource PaperBrush}" />
+                                </Border>
+                                <TextBlock Text="{Binding DeviceKicker}"
+                                           FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource InkSoftBrush}"
+                                           Margin="8,0,0,0"
+                                           VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
 
-                            <ItemsControl ItemsSource="{Binding Devices}" Margin="0,14,0,0">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <WrapPanel />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Background="#F8FAFC"
-                                                BorderBrush="#E2E8F0"
-                                                BorderThickness="1"
-                                                CornerRadius="10"
-                                                Padding="14"
-                                                Margin="0,0,10,8"
-                                                MinWidth="250">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="38"
-                                                        Height="38"
-                                                        CornerRadius="10"
-                                                        Background="#DBEAFE">
-                                                    <TextBlock Text="&#xE8EA;"
-                                                               FontFamily="Segoe MDL2 Assets"
-                                                               FontSize="18"
-                                                               Foreground="#2563EB"
-                                                               HorizontalAlignment="Center"
-                                                               VerticalAlignment="Center" />
-                                                </Border>
-                                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding DisplayName}"
-                                                               FontWeight="SemiBold"
-                                                               Foreground="#0F172A" />
-                                                    <TextBlock Text="{Binding State}"
-                                                               FontSize="12"
-                                                               Foreground="#64748B" />
-                                                </StackPanel>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                            <TextBlock Text="YOUR PHONE,"
+                                       FontFamily="{DynamicResource InterBlackFont}"
+                                       FontSize="54"
+                                       Foreground="{DynamicResource InkBrush}"
+                                       Margin="0,14,0,0" />
+                            <Border Background="{DynamicResource CyanBrush}"
+                                    BorderBrush="{DynamicResource InkBrush}"
+                                    BorderThickness="2.5"
+                                    Effect="{StaticResource HardShadowInk}"
+                                    HorizontalAlignment="Left"
+                                    Margin="0,10,8,0"
+                                    Padding="10,2,10,4">
+                                <TextBlock Text="ON YOUR DESK."
+                                           FontFamily="{DynamicResource InterBlackFont}"
+                                           FontSize="50"
+                                           Foreground="{DynamicResource InkBrush}" />
+                            </Border>
 
-                            <TextBlock Text="No phone connected yet. Turn on USB debugging on the phone, plug in, accept the prompt, then press Refresh."
-                                       FontSize="12"
-                                       Foreground="#94A3B8"
+                            <TextBlock Text="One link on your desk. Send and pull files both ways and share text between PC and phone — no cloud in the middle. More tools join as they ship."
+                                       FontSize="15"
+                                       Foreground="{DynamicResource InkSoftBrush}"
                                        TextWrapping="Wrap"
-                                       Margin="0,8,0,0"
-                                       Visibility="{Binding HasNoDevices, Converter={StaticResource BoolToVis}}" />
-                        </StackPanel>
-                    </Border>
+                                       MaxWidth="560"
+                                       HorizontalAlignment="Left"
+                                       LineHeight="21"
+                                       Margin="0,18,0,0" />
 
-                    <TextBlock Text="Modules"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               Foreground="#0F172A"
-                               Margin="2,22,0,10" />
+                            <!-- Spec strip: four real values -->
+                            <Border BorderBrush="{DynamicResource InkBrush}"
+                                    BorderThickness="2.5"
+                                    Background="{DynamicResource CardBrush}"
+                                    Effect="{StaticResource HardShadowInk}"
+                                    Margin="0,22,10,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.5*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
 
-                    <UniformGrid Columns="2">
-                        <Button Command="{Binding NavigateCommand}"
-                                CommandParameter="files"
-                                Style="{StaticResource ModuleCardButton}"
-                                Margin="0,0,8,0">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <Border Width="40" Height="40" CornerRadius="12" Background="#DBEAFE">
-                                        <TextBlock Text="&#xE8B7;"
-                                                   FontFamily="Segoe MDL2 Assets"
-                                                   FontSize="19"
-                                                   Foreground="#2563EB"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </Border>
-                                    <TextBlock Text="Files"
-                                               FontSize="17"
-                                               FontWeight="SemiBold"
-                                               Foreground="#0F172A"
-                                               Margin="12,0,0,0"
-                                               VerticalAlignment="Center" />
-                                </StackPanel>
-                                <TextBlock Text="Browse PC and phone folders side by side. Drag and drop or double-click to transfer files."
-                                           FontSize="13"
-                                           Foreground="#64748B"
-                                           TextWrapping="Wrap"
-                                           Margin="0,12,0,0" />
-                                <TextBlock Text="Open  →"
-                                           FontSize="12"
-                                           FontWeight="SemiBold"
-                                           Foreground="#2563EB"
-                                           Margin="0,12,0,0" />
-                            </StackPanel>
-                        </Button>
-
-                        <Button Command="{Binding NavigateCommand}"
-                                CommandParameter="clipboard"
-                                Style="{StaticResource ModuleCardButton}"
-                                Margin="8,0,0,0">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <Border Width="40" Height="40" CornerRadius="12" Background="#DCFCE7">
-                                        <TextBlock Text="&#xE77F;"
-                                                   FontFamily="Segoe MDL2 Assets"
-                                                   FontSize="19"
-                                                   Foreground="#15803D"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </Border>
-                                    <TextBlock Text="Clipboard"
-                                               FontSize="17"
-                                               FontWeight="SemiBold"
-                                               Foreground="#0F172A"
-                                               Margin="12,0,0,0"
-                                               VerticalAlignment="Center" />
-                                </StackPanel>
-                                <TextBlock Text="Send text from your PC to the phone clipboard, and read back what you copied on the phone."
-                                           FontSize="13"
-                                           Foreground="#64748B"
-                                           TextWrapping="Wrap"
-                                           Margin="0,12,0,0" />
-                                <TextBlock Text="Open  →"
-                                           FontSize="12"
-                                           FontWeight="SemiBold"
-                                           Foreground="#2563EB"
-                                           Margin="0,12,0,0" />
-                            </StackPanel>
-                        </Button>
-                    </UniformGrid>
-
-                    <TextBlock Text="Coming next"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               Foreground="#0F172A"
-                               Margin="2,22,0,10" />
-
-                    <Border Style="{StaticResource Card}" Padding="14">
-                        <ItemsControl ItemsSource="{Binding Upcoming}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <WrapPanel />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Background="#F8FAFC"
-                                            BorderBrush="#E2E8F0"
-                                            BorderThickness="1"
-                                            CornerRadius="16"
-                                            Padding="12,6"
-                                            Margin="0,0,8,8">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Icon}"
-                                                       FontFamily="Segoe MDL2 Assets"
-                                                       FontSize="13"
-                                                       Foreground="#64748B"
-                                                       VerticalAlignment="Center" />
-                                            <TextBlock Text="{Binding Name}"
-                                                       FontSize="12"
-                                                       Foreground="#334155"
-                                                       Margin="8,0,8,0"
-                                                       VerticalAlignment="Center" />
-                                            <TextBlock Text="{Binding Phase}"
-                                                       FontSize="10"
-                                                       Foreground="#94A3B8"
-                                                       VerticalAlignment="Center" />
+                                    <Border Grid.Column="0" Padding="11,11,12,11">
+                                        <StackPanel>
+                                            <TextBlock Text="CONNECTED NOW" FontFamily="{DynamicResource MonoMediumFont}" FontSize="9.5" Foreground="{DynamicResource InkSoftBrush}" />
+                                            <TextBlock Text="{Binding ConnectedDeviceHeadline}" FontFamily="{DynamicResource InterExtraBoldFont}" FontSize="14.5" Foreground="{DynamicResource InkBrush}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding ConnectedDeviceNote}" FontFamily="{DynamicResource MonoFont}" FontSize="10" Foreground="{DynamicResource InkSoftBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                                    <Border Grid.Column="1" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2,0,0,0" Padding="11,11,12,11">
+                                        <StackPanel>
+                                            <TextBlock Text="DEVICES" FontFamily="{DynamicResource MonoMediumFont}" FontSize="9.5" Foreground="{DynamicResource InkSoftBrush}" />
+                                            <TextBlock Text="{Binding DeviceCountText}" FontFamily="{DynamicResource InterExtraBoldFont}" FontSize="14.5" Foreground="{DynamicResource InkBrush}" Margin="0,3,0,0" />
+                                            <TextBlock Text="via adb" FontFamily="{DynamicResource MonoFont}" FontSize="10" Foreground="{DynamicResource InkSoftBrush}" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2,0,0,0" Padding="11,11,12,11">
+                                        <StackPanel>
+                                            <TextBlock Text="MODULES" FontFamily="{DynamicResource MonoMediumFont}" FontSize="9.5" Foreground="{DynamicResource InkSoftBrush}" />
+                                            <TextBlock Text="{Binding ModuleCountText}" FontFamily="{DynamicResource InterExtraBoldFont}" FontSize="14.5" Foreground="{DynamicResource InkBrush}" Margin="0,3,0,0" />
+                                            <TextBlock Text="{Binding ModuleStateText}" FontFamily="{DynamicResource MonoFont}" FontSize="10" Foreground="{DynamicResource InkSoftBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="3" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2,0,0,0" Padding="11,11,12,11">
+                                        <StackPanel>
+                                            <TextBlock Text="APP" FontFamily="{DynamicResource MonoMediumFont}" FontSize="9.5" Foreground="{DynamicResource InkSoftBrush}" />
+                                            <TextBlock Text="{Binding AppVersion}" FontFamily="{DynamicResource InterExtraBoldFont}" FontSize="14.5" Foreground="{DynamicResource InkBrush}" Margin="0,3,0,0" />
+                                            <TextBlock Text="Windows x64" FontFamily="{DynamicResource MonoFont}" FontSize="10" Foreground="{DynamicResource InkSoftBrush}" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- CTA row -->
+                            <WrapPanel Margin="0,22,0,0">
+                                <Button Content="↑ SEND A FILE"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="files"
+                                        Style="{StaticResource PrimaryButton}"
+                                        FontSize="14"
+                                        Padding="22,11"
+                                        Height="50"
+                                        Margin="0,0,14,10"
+                                        ToolTip="Open the Files panel" />
+                                <Button Content="OPEN CLIPBOARD"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="clipboard"
+                                        Style="{StaticResource SecondaryButton}"
+                                        FontSize="13"
+                                        Padding="18,11"
+                                        Height="50"
+                                        Margin="0,0,14,10"
+                                        ToolTip="Open the Clipboard panel" />
+                                <Button Content="REFRESH"
+                                        Command="{Binding RefreshCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Height="50"
+                                        Margin="0,0,0,10"
+                                        ToolTip="Look for connected devices again" />
+                            </WrapPanel>
+                            <TextBlock Text="{Binding Status}"
+                                       FontFamily="{DynamicResource MonoFont}"
+                                       FontSize="10.5"
+                                       Foreground="{DynamicResource InkSoftBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,2,0,0" />
+
+                            <!-- Index of tools -->
+                            <Border BorderBrush="{DynamicResource InkBrush}" BorderThickness="0,2.5,0,0" Margin="0,20,0,0" Padding="2,9,2,6">
+                                <Grid>
+                                    <TextBlock Text="INDEX OF TOOLS"
+                                               FontFamily="{DynamicResource MonoMediumFont}"
+                                               FontSize="10"
+                                               Foreground="{DynamicResource InkSoftBrush}" />
+                                    <TextBlock Text="02 LIVE · 02 COMING SOON"
+                                               FontFamily="{DynamicResource MonoMediumFont}"
+                                               FontSize="10"
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               HorizontalAlignment="Right" />
+                                </Grid>
+                            </Border>
+                            <Border BorderBrush="{DynamicResource InkBrush}"
+                                    BorderThickness="2.5"
+                                    Background="{DynamicResource CardBrush}"
+                                    Effect="{StaticResource HardShadowInk}"
+                                    Margin="0,0,8,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Button Grid.Column="0"
+                                            Command="{Binding NavigateCommand}"
+                                            CommandParameter="files"
+                                            Style="{StaticResource IndexTileButton}"
+                                            ToolTip="Open Files">
+                                        <StackPanel>
+                                            <Border Width="34" Height="34" Background="{DynamicResource PaperAltBrush}" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2" HorizontalAlignment="Left" Margin="0,0,0,12">
+                                                <TextBlock Text="&#xE8B7;" FontFamily="{DynamicResource IconFont}" FontSize="15" Foreground="{DynamicResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="01" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="11" Foreground="{DynamicResource InkSoftBrush}" />
+                                            <TextBlock Text="FILES" FontFamily="{DynamicResource InterBlackFont}" FontSize="16" Foreground="{DynamicResource InkBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                            <TextBlock Text="Send and pull both ways" FontSize="11.5" Foreground="{DynamicResource InkSoftBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Grid.Column="1"
+                                            Command="{Binding NavigateCommand}"
+                                            CommandParameter="clipboard"
+                                            Style="{StaticResource IndexTileButton}"
+                                            Background="{DynamicResource PaperBrush}"
+                                            ToolTip="Open Clipboard">
+                                        <StackPanel>
+                                            <Border Width="34" Height="34" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2" HorizontalAlignment="Left" Margin="0,0,0,12">
+                                                <TextBlock Text="&#xE77F;" FontFamily="{DynamicResource IconFont}" FontSize="15" Foreground="{DynamicResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="02" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="11" Foreground="{DynamicResource InkSoftBrush}" />
+                                            <TextBlock Text="CLIPBOARD" FontFamily="{DynamicResource InterBlackFont}" FontSize="16" Foreground="{DynamicResource InkBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                            <TextBlock Text="Copy here, paste there" FontSize="11.5" Foreground="{DynamicResource InkSoftBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Border Grid.Column="2" Background="{DynamicResource PaperAltBrush}" BorderBrush="{DynamicResource InkBrush}" BorderThickness="0,0,2,0" Padding="12,12,10,13">
+                                        <StackPanel>
+                                            <Border Width="34" Height="34" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2" HorizontalAlignment="Left" Margin="0,0,0,12">
+                                                <TextBlock Text="&#xE7F4;" FontFamily="{DynamicResource IconFont}" FontSize="15" Foreground="{DynamicResource InkSoftBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="03" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="11" Foreground="{DynamicResource InkSoftBrush}" />
+                                            <TextBlock Text="MIRROR" FontFamily="{DynamicResource InterBlackFont}" FontSize="16" Foreground="{DynamicResource InkSoftBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                            <TextBlock Text="Coming soon" FontFamily="{DynamicResource MonoMediumFont}" FontSize="10" Foreground="{DynamicResource InkSoftBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Grid.Column="3" Background="{DynamicResource PaperAltBrush}" Padding="12,12,10,13">
+                                        <StackPanel>
+                                            <Border Width="34" Height="34" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2" HorizontalAlignment="Left" Margin="0,0,0,12">
+                                                <TextBlock Text="&#xE722;" FontFamily="{DynamicResource IconFont}" FontSize="15" Foreground="{DynamicResource InkSoftBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="04" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="11" Foreground="{DynamicResource InkSoftBrush}" />
+                                            <TextBlock Text="CAMERA" FontFamily="{DynamicResource InterBlackFont}" FontSize="16" Foreground="{DynamicResource InkSoftBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                            <TextBlock Text="Coming soon · webcam &amp; rec" FontFamily="{DynamicResource MonoMediumFont}" FontSize="10" Foreground="{DynamicResource InkSoftBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
                     </Border>
-                </StackPanel>
+
+                    <!-- Right: The Wire (real activity) + On file -->
+                    <Border Grid.Column="1" Padding="30,22,0,0">
+                        <StackPanel>
+                            <Border BorderBrush="{DynamicResource InkBrush}"
+                                    BorderThickness="2.5"
+                                    Background="{DynamicResource CardBrush}"
+                                    Effect="{StaticResource HardShadowInk}"
+                                    Margin="0,0,8,0">
+                                <StackPanel>
+                                    <Border Background="{DynamicResource InkBrush}" Padding="14,9">
+                                        <Grid>
+                                            <TextBlock Text="THE WIRE — ACTIVITY"
+                                                       FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource PaperBrush}" />
+                                            <TextBlock Text="TODAY"
+                                                       FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource CyanBrush}"
+                                                       HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </Border>
+
+                                    <Border BorderBrush="{DynamicResource InkBrush}" BorderThickness="0,2,0,0">
+                                        <StackPanel>
+                                            <ItemsControl ItemsSource="{Binding Activity}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border BorderBrush="{DynamicResource InkBrush}" BorderThickness="0,0,0,2" Padding="12,10">
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="46" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Grid.Column="0"
+                                                                           Text="{Binding Time}"
+                                                                           FontFamily="{DynamicResource MonoFont}"
+                                                                           FontSize="10.5"
+                                                                           Foreground="{DynamicResource InkSoftBrush}"
+                                                                           VerticalAlignment="Top"
+                                                                           Margin="0,2,0,0" />
+                                                                <StackPanel Grid.Column="1">
+                                                                    <TextBlock Text="{Binding Text}"
+                                                                               FontFamily="{DynamicResource InterBoldFont}"
+                                                                               FontSize="13"
+                                                                               Foreground="{DynamicResource InkBrush}"
+                                                                               TextWrapping="Wrap" />
+                                                                    <TextBlock Text="{Binding Detail}"
+                                                                               FontSize="11.5"
+                                                                               Foreground="{DynamicResource InkSoftBrush}"
+                                                                               TextWrapping="Wrap"
+                                                                               Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                                <Border Grid.Column="2"
+                                                                        BorderBrush="{DynamicResource InkBrush}"
+                                                                        BorderThickness="1.5"
+                                                                        Padding="6,2"
+                                                                        VerticalAlignment="Top"
+                                                                        Margin="8,0,0,0">
+                                                                    <Border.Style>
+                                                                        <Style TargetType="Border">
+                                                                            <Setter Property="Background" Value="{DynamicResource PaperBrush}" />
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Highlight}" Value="True">
+                                                                                    <Setter Property="Background" Value="{DynamicResource CyanBrush}" />
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Border.Style>
+                                                                    <TextBlock Text="{Binding Tag}"
+                                                                               FontFamily="{DynamicResource MonoMediumFont}"
+                                                                               FontSize="9.5"
+                                                                               Foreground="{DynamicResource InkBrush}" />
+                                                                </Border>
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <TextBlock Text="No activity yet in this session."
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource InkSoftBrush}"
+                                                       Margin="12,10"
+                                                       Visibility="{Binding HasNoActivity, Converter={StaticResource BoolToVis}}" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid Margin="0,18,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="ON FILE"
+                                           FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                           FontSize="10"
+                                           Foreground="{DynamicResource InkSoftBrush}"
+                                           Margin="0,3,14,0" />
+                                <StackPanel Grid.Column="1">
+                                    <ItemsControl ItemsSource="{Binding Devices}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="#B6AF9F" BorderThickness="0,0,0,1" Padding="0,0,0,4" Margin="0,0,0,5">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0"
+                                                                   Text="{Binding DisplayName}"
+                                                                   FontFamily="{DynamicResource InterBoldFont}"
+                                                                   FontSize="13"
+                                                                   Foreground="{DynamicResource InkBrush}"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   ToolTip="{Binding DisplayName}"
+                                                                   Margin="0,0,8,0" />
+                                                        <TextBlock Grid.Column="1"
+                                                                   Text="{Binding State}"
+                                                                   FontFamily="{DynamicResource MonoFont}"
+                                                                   FontSize="10"
+                                                                   Foreground="{DynamicResource InkSoftBrush}"
+                                                                   VerticalAlignment="Center" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="No phone attached — plug in with USB debugging on."
+                                               FontSize="12"
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,5"
+                                               Visibility="{Binding HasNoDevices, Converter={StaticResource BoolToVis}}" />
+                                    <Border BorderBrush="#B6AF9F" BorderThickness="0,0,0,1" Padding="0,0,0,4" Margin="0,0,0,5">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" FontFamily="{DynamicResource InterBoldFont}" FontSize="13" Foreground="{DynamicResource InkBrush}">
+                                                <Run Text="LinkedIT " /><Run Text="{Binding AppVersion, Mode=OneWay}" />
+                                            </TextBlock>
+                                            <TextBlock Grid.Column="1" Text="WINDOWS X64" FontFamily="{DynamicResource MonoFont}" FontSize="10" Foreground="{DynamicResource InkSoftBrush}" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </ScrollViewer>
 
             <!-- Files module: two-pane PC <-> phone browser -->
-            <Grid Grid.Row="1"
+            <Grid Margin="34,20,34,14"
                   Visibility="{Binding IsFilesVisible, Converter={StaticResource BoolToVis}}">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Grid Grid.Row="0">
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,14">
+                    <Border Background="{DynamicResource InkBrush}" Padding="7,3,7,2" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <TextBlock Text="02" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="10.5" Foreground="{DynamicResource PaperBrush}" />
+                    </Border>
+                    <TextBlock Text="FILES" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{Binding PageSubtitle}" Style="{StaticResource SectionSubtitle}" Margin="14,6,0,0" />
+                </StackPanel>
+
+                <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="92" />
@@ -646,7 +577,7 @@
                     <Border x:Name="PcPane"
                             Grid.Column="0"
                             Style="{StaticResource Card}"
-                            Padding="14"
+                            Padding="0"
                             AllowDrop="True"
                             DragOver="PcPane_DragOver"
                             DragLeave="PcPane_DragLeave"
@@ -660,37 +591,37 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <Grid Grid.Row="0">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Width="28" Height="28" CornerRadius="8" Background="#DBEAFE">
+                            <!-- Panel header bar -->
+                            <Border Grid.Row="0" Background="{DynamicResource InkBrush}" Padding="12,8">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE7F8;"
-                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontFamily="{DynamicResource IconFont}"
                                                    FontSize="14"
-                                                   Foreground="#2563EB"
-                                                   HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource CyanBrush}"
                                                    VerticalAlignment="Center" />
-                                    </Border>
-                                    <TextBlock Text="This PC"
-                                               FontSize="15"
-                                               FontWeight="SemiBold"
-                                               Foreground="#0F172A"
-                                               Margin="8,0,0,0"
-                                               VerticalAlignment="Center" />
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button Content="Up"
-                                            Command="{Binding Files.PcUpCommand}"
-                                            Style="{StaticResource SmallButton}"
-                                            ToolTip="Go to the parent folder"
-                                            Margin="0,0,6,0" />
-                                    <Button Content="Refresh"
-                                            Command="{Binding Files.PcRefreshCommand}"
-                                            Style="{StaticResource SmallButton}"
-                                            ToolTip="Reload this PC folder" />
-                                </StackPanel>
-                            </Grid>
+                                        <TextBlock Text="THIS PC"
+                                                   FontFamily="{DynamicResource InterExtraBoldFont}"
+                                                   FontSize="12.5"
+                                                   Foreground="{DynamicResource PaperBrush}"
+                                                   Margin="8,0,0,0"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button Content="Up"
+                                                Command="{Binding Files.PcUpCommand}"
+                                                Style="{StaticResource SmallButton}"
+                                                ToolTip="Go to the parent folder"
+                                                Margin="0,0,6,0" />
+                                        <Button Content="Refresh"
+                                                Command="{Binding Files.PcRefreshCommand}"
+                                                Style="{StaticResource SmallButton}"
+                                                ToolTip="Reload this PC folder" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
 
-                            <Grid Grid.Row="1" Margin="0,10,0,0">
+                            <Grid Grid.Row="1" Margin="14,12,14,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
@@ -709,7 +640,7 @@
 
                             <ItemsControl Grid.Row="2"
                                           ItemsSource="{Binding Files.PcQuickLinks}"
-                                          Margin="0,8,0,0">
+                                          Margin="14,8,14,0">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <WrapPanel />
@@ -727,7 +658,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                            <Grid Grid.Row="3" Margin="0,6,0,0">
+                            <Grid Grid.Row="3" Margin="14,6,14,0">
                                 <ListView x:Name="PcList"
                                           ItemsSource="{Binding Files.PcEntries}"
                                           ItemTemplate="{StaticResource FileRowTemplate}"
@@ -741,7 +672,7 @@
                                           MouseDoubleClick="PcList_MouseDoubleClick" />
                                 <TextBlock Text="This folder is empty."
                                            FontSize="12"
-                                           Foreground="#94A3B8"
+                                           Foreground="{DynamicResource InkSoftBrush}"
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center"
                                            IsHitTestVisible="False"
@@ -751,30 +682,33 @@
                             <TextBlock Grid.Row="4"
                                        Text="Double-click a folder to open it · double-click a file to send it to the phone · drag files here from Explorer or the phone side."
                                        FontSize="10.5"
-                                       Foreground="#94A3B8"
+                                       Foreground="{DynamicResource InkSoftBrush}"
                                        TextWrapping="Wrap"
-                                       Margin="0,8,0,0" />
+                                       Margin="14,8,14,10" />
                         </Grid>
                     </Border>
 
                     <!-- Transfer actions -->
                     <StackPanel Grid.Column="1"
                                 VerticalAlignment="Center"
-                                Margin="10,0">
-                        <Button Content="Send →"
+                                Margin="8,0">
+                        <Button Content="SEND →"
                                 Click="SendSelected_Click"
                                 Style="{StaticResource PrimaryButton}"
-                                Padding="8,9"
+                                Padding="6,10"
+                                FontSize="11.5"
                                 ToolTip="Send the selected PC items to the phone's current folder" />
-                        <Button Content="← Pull"
+                        <Button Content="← PULL"
                                 Click="PullSelected_Click"
                                 Style="{StaticResource SecondaryButton}"
-                                Padding="8,9"
+                                Padding="6,10"
+                                FontSize="11.5"
                                 ToolTip="Pull the selected phone items into the PC's current folder"
                                 Margin="0,9,0,0" />
                         <TextBlock Text="or drag &amp; drop"
+                                   FontFamily="{DynamicResource MonoFont}"
                                    FontSize="10"
-                                   Foreground="#94A3B8"
+                                   Foreground="{DynamicResource InkSoftBrush}"
                                    TextAlignment="Center"
                                    TextWrapping="Wrap"
                                    Margin="0,10,0,0" />
@@ -784,7 +718,7 @@
                     <Border x:Name="PhonePane"
                             Grid.Column="2"
                             Style="{StaticResource Card}"
-                            Padding="14"
+                            Padding="0"
                             AllowDrop="True"
                             DragOver="PhonePane_DragOver"
                             DragLeave="PhonePane_DragLeave"
@@ -799,46 +733,44 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <Grid Grid.Row="0">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Width="28" Height="28" CornerRadius="8" Background="#DCFCE7">
+                            <Border Grid.Row="0" Background="{DynamicResource InkBrush}" Padding="12,8">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE8EA;"
-                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontFamily="{DynamicResource IconFont}"
                                                    FontSize="14"
-                                                   Foreground="#15803D"
-                                                   HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource CyanBrush}"
                                                    VerticalAlignment="Center" />
-                                    </Border>
-                                    <TextBlock Text="Phone"
-                                               FontSize="15"
-                                               FontWeight="SemiBold"
-                                               Foreground="#0F172A"
-                                               Margin="8,0,0,0"
-                                               VerticalAlignment="Center" />
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button Content="Up"
-                                            Command="{Binding Files.PhoneUpCommand}"
-                                            Style="{StaticResource SmallButton}"
-                                            ToolTip="Go to the parent folder"
-                                            Margin="0,0,6,0" />
-                                    <Button Content="Refresh"
-                                            Command="{Binding Files.PhoneRefreshCommand}"
-                                            Style="{StaticResource SmallButton}"
-                                            ToolTip="Reload this phone folder" />
-                                </StackPanel>
-                            </Grid>
+                                        <TextBlock Text="PHONE"
+                                                   FontFamily="{DynamicResource InterExtraBoldFont}"
+                                                   FontSize="12.5"
+                                                   Foreground="{DynamicResource PaperBrush}"
+                                                   Margin="8,0,0,0"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button Content="Up"
+                                                Command="{Binding Files.PhoneUpCommand}"
+                                                Style="{StaticResource SmallButton}"
+                                                ToolTip="Go to the parent folder"
+                                                Margin="0,0,6,0" />
+                                        <Button Content="Refresh"
+                                                Command="{Binding Files.PhoneRefreshCommand}"
+                                                Style="{StaticResource SmallButton}"
+                                                ToolTip="Reload this phone folder" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
 
                             <ComboBox Grid.Row="1"
                                       ItemsSource="{Binding Files.Devices}"
                                       SelectedItem="{Binding Files.SelectedDevice, Mode=TwoWay}"
                                       DisplayMemberPath="DisplayName"
-                                      Height="30"
-                                      VerticalContentAlignment="Center"
-                                      FontSize="12"
-                                      Margin="0,10,0,0" />
+                                      Style="{StaticResource BrutalComboBox}"
+                                      Height="34"
+                                      Margin="14,12,14,0" />
 
-                            <Grid Grid.Row="2" Margin="0,8,0,0">
+                            <Grid Grid.Row="2" Margin="14,8,14,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
@@ -857,7 +789,7 @@
 
                             <ItemsControl Grid.Row="3"
                                           ItemsSource="{Binding Files.PhoneQuickLinks}"
-                                          Margin="0,8,0,0">
+                                          Margin="14,8,14,0">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <WrapPanel />
@@ -875,7 +807,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                            <Grid Grid.Row="4" Margin="0,6,0,0">
+                            <Grid Grid.Row="4" Margin="14,6,14,0">
                                 <ListView x:Name="PhoneList"
                                           ItemsSource="{Binding Files.PhoneEntries}"
                                           ItemTemplate="{StaticResource FileRowTemplate}"
@@ -889,7 +821,7 @@
                                           MouseDoubleClick="PhoneList_MouseDoubleClick" />
                                 <TextBlock Text="{Binding Files.PhoneEmptyText}"
                                            FontSize="12"
-                                           Foreground="#94A3B8"
+                                           Foreground="{DynamicResource InkSoftBrush}"
                                            TextAlignment="Center"
                                            TextWrapping="Wrap"
                                            Margin="12,0"
@@ -902,16 +834,18 @@
                             <TextBlock Grid.Row="5"
                                        Text="Double-click a folder to open it · double-click a file to pull it to the PC · drop PC files here to send them."
                                        FontSize="10.5"
-                                       Foreground="#94A3B8"
+                                       Foreground="{DynamicResource InkSoftBrush}"
                                        TextWrapping="Wrap"
-                                       Margin="0,8,0,0" />
+                                       Margin="14,8,14,10" />
                         </Grid>
                     </Border>
                 </Grid>
 
-                <Border Grid.Row="1"
-                        Background="#EFF6FF"
-                        CornerRadius="8"
+                <Border Grid.Row="2"
+                        Background="{DynamicResource CyanSoftBrush}"
+                        BorderBrush="{DynamicResource InkBrush}"
+                        BorderThickness="2"
+                        CornerRadius="0"
                         Padding="12,8"
                         Margin="0,12,0,0">
                     <Grid>
@@ -920,17 +854,17 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <ProgressBar Grid.Column="0"
-                                     Width="60"
-                                     Height="6"
+                                     Width="70"
+                                     Height="8"
                                      IsIndeterminate="True"
-                                     Foreground="#2563EB"
+                                     Foreground="{DynamicResource InkBrush}"
                                      VerticalAlignment="Center"
                                      Margin="0,0,10,0"
                                      Visibility="{Binding Files.IsBusy, Converter={StaticResource BoolToVis}}" />
                         <TextBlock Grid.Column="1"
                                    Text="{Binding Files.Status}"
                                    FontSize="12"
-                                   Foreground="#1E3A8A"
+                                   Foreground="{DynamicResource InkBrush}"
                                    TextWrapping="Wrap"
                                    VerticalAlignment="Center" />
                     </Grid>
@@ -938,47 +872,54 @@
             </Grid>
 
             <!-- Clipboard module: PC -> Phone and Phone -> PC -->
-            <Grid Grid.Row="1"
+            <Grid Margin="34,20,34,14"
                   Visibility="{Binding IsClipboardVisible, Converter={StaticResource BoolToVis}}">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <Border Grid.Row="0"
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,14">
+                    <Border Background="{DynamicResource InkBrush}" Padding="7,3,7,2" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <TextBlock Text="03" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="10.5" Foreground="{DynamicResource PaperBrush}" />
+                    </Border>
+                    <TextBlock Text="CLIPBOARD" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{Binding PageSubtitle}" Style="{StaticResource SectionSubtitle}" Margin="14,6,0,0" />
+                </StackPanel>
+
+                <Border Grid.Row="1"
                         Style="{StaticResource Card}"
-                        Padding="14,10"
+                        Padding="12,10"
                         Margin="0,0,0,14">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="320" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0"
-                                   Text="Phone"
-                                   FontSize="12"
-                                   Foreground="#475569"
-                                   VerticalAlignment="Center"
+                                   Text="PHONE"
+                                   Style="{StaticResource FieldLabel}"
                                    Margin="0,0,10,0" />
                         <ComboBox Grid.Column="1"
                                   ItemsSource="{Binding Clipboard.Devices}"
                                   SelectedItem="{Binding Clipboard.SelectedDevice, Mode=TwoWay}"
                                   DisplayMemberPath="DisplayName"
-                                  Height="32"
-                                  VerticalContentAlignment="Center" />
+                                  Style="{StaticResource BrutalComboBox}"
+                                  Height="34" />
                         <ProgressBar Grid.Column="2"
-                                     Width="60"
-                                     Height="6"
+                                     Width="80"
+                                     Height="8"
                                      IsIndeterminate="True"
-                                     Foreground="#2563EB"
+                                     Foreground="{DynamicResource InkBrush}"
                                      HorizontalAlignment="Right"
                                      VerticalAlignment="Center"
                                      Visibility="{Binding Clipboard.IsBusy, Converter={StaticResource BoolToVis}}" />
                     </Grid>
                 </Border>
 
-                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
@@ -987,187 +928,203 @@
                         </Grid.ColumnDefinitions>
 
                         <!-- PC -> Phone -->
-                        <Border Grid.Column="0" Style="{StaticResource Card}">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <Border Width="32" Height="32" CornerRadius="9" Background="#DBEAFE">
+                        <Border Grid.Column="0" Style="{StaticResource Card}" Padding="0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="{DynamicResource InkBrush}" Padding="12,8">
+                                    <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE77F;"
-                                                   FontFamily="Segoe MDL2 Assets"
-                                                   FontSize="15"
-                                                   Foreground="#2563EB"
-                                                   HorizontalAlignment="Center"
+                                                   FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="14"
+                                                   Foreground="{DynamicResource CyanBrush}"
                                                    VerticalAlignment="Center" />
-                                    </Border>
-                                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="PC → Phone"
-                                                   FontSize="15"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="#0F172A" />
-                                        <TextBlock Text="Send text to your phone's clipboard"
-                                                   FontSize="11"
-                                                   Foreground="#64748B" />
+                                        <TextBlock Text="PC → PHONE"
+                                                   FontFamily="{DynamicResource InterExtraBoldFont}"
+                                                   FontSize="12.5"
+                                                   Foreground="{DynamicResource PaperBrush}"
+                                                   Margin="8,0,0,0"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Text="SEND TO YOUR PHONE"
+                                                   FontFamily="{DynamicResource MonoFont}"
+                                                   FontSize="9.5"
+                                                   Foreground="{DynamicResource CyanBrush}"
+                                                   Margin="12,0,0,0"
+                                                   VerticalAlignment="Center" />
                                     </StackPanel>
-                                </StackPanel>
+                                </Border>
 
-                                <TextBlock Text="Type or paste text, then send it. After sending, paste on the phone as usual — Gboard stays your keyboard."
-                                           FontSize="12"
-                                           Foreground="#64748B"
-                                           TextWrapping="Wrap"
-                                           Margin="0,12,0,0" />
-
-                                <TextBox Text="{Binding Clipboard.OutgoingText, UpdateSourceTrigger=PropertyChanged}"
-                                         AcceptsReturn="True"
-                                         TextWrapping="Wrap"
-                                         MinHeight="160"
-                                         VerticalContentAlignment="Top"
-                                         VerticalScrollBarVisibility="Auto"
-                                         Padding="10,8"
-                                         BorderBrush="#CBD5E1"
-                                         BorderThickness="1"
-                                         FontSize="13"
-                                         Margin="0,10,0,0" />
-
-                                <TextBlock Text="{Binding Clipboard.OutgoingLengthText}"
-                                           FontSize="11"
-                                           Foreground="#94A3B8"
-                                           HorizontalAlignment="Right"
-                                           Margin="0,4,2,8" />
-
-                                <StackPanel Orientation="Horizontal">
-                                    <Button Content="Paste from PC"
-                                            Command="{Binding Clipboard.PastePcCommand}"
-                                            Style="{StaticResource SecondaryButton}"
-                                            Margin="0,0,8,0" />
-                                    <Button Content="Send to phone"
-                                            Command="{Binding Clipboard.SendCommand}"
-                                            Style="{StaticResource PrimaryButton}" />
-                                </StackPanel>
-
-                                <Border CornerRadius="8" Padding="12,9" Margin="0,12,0,0">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Setter Property="Background" Value="#EFF6FF" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Clipboard.SendStatusIsError}" Value="True">
-                                                    <Setter Property="Background" Value="#FEF2F2" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                    <TextBlock Text="{Binding Clipboard.SendStatus}"
+                                <StackPanel Grid.Row="1" Margin="14,12,14,14">
+                                    <TextBlock Text="Type or paste text, then send it. After sending, paste on the phone as usual — Gboard stays your keyboard."
                                                FontSize="12"
-                                               TextWrapping="Wrap">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Foreground" Value="#1E3A8A" />
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               TextWrapping="Wrap" />
+
+                                    <TextBox Text="{Binding Clipboard.OutgoingText, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             AcceptsReturn="True"
+                                             TextWrapping="Wrap"
+                                             MinHeight="150"
+                                             VerticalContentAlignment="Top"
+                                             VerticalScrollBarVisibility="Auto"
+                                             Padding="10,8"
+                                             Margin="0,10,0,0" />
+
+                                    <TextBlock Text="{Binding Clipboard.OutgoingLengthText}"
+                                               FontFamily="{DynamicResource MonoFont}"
+                                               FontSize="10.5"
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               HorizontalAlignment="Right"
+                                               Margin="0,4,2,10" />
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="PASTE FROM PC"
+                                                Command="{Binding Clipboard.PastePcCommand}"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Margin="0,0,10,0" />
+                                        <Button Content="SEND TO PHONE"
+                                                Command="{Binding Clipboard.SendCommand}"
+                                                Style="{StaticResource PrimaryButton}" />
+                                    </StackPanel>
+
+                                    <Border CornerRadius="0" Padding="12,9" Margin="0,14,0,0" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{DynamicResource CyanSoftBrush}" />
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Clipboard.SendStatusIsError}" Value="True">
-                                                        <Setter Property="Foreground" Value="#991B1B" />
+                                                        <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </Border>
-                            </StackPanel>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding Clipboard.SendStatus}"
+                                                   FontSize="12"
+                                                   TextWrapping="Wrap">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Clipboard.SendStatusIsError}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
                         </Border>
 
                         <!-- Phone -> PC -->
-                        <Border Grid.Column="2" Style="{StaticResource Card}">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <Border Width="32" Height="32" CornerRadius="9" Background="#DCFCE7">
+                        <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="{DynamicResource InkBrush}" Padding="12,8">
+                                    <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8AB;"
-                                                   FontFamily="Segoe MDL2 Assets"
-                                                   FontSize="15"
-                                                   Foreground="#15803D"
-                                                   HorizontalAlignment="Center"
+                                                   FontFamily="{DynamicResource IconFont}"
+                                                   FontSize="14"
+                                                   Foreground="{DynamicResource CyanBrush}"
                                                    VerticalAlignment="Center" />
-                                    </Border>
-                                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="Phone → PC"
-                                                   FontSize="15"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="#0F172A" />
-                                        <TextBlock Text="Read what you copied on the phone"
-                                                   FontSize="11"
-                                                   Foreground="#64748B" />
+                                        <TextBlock Text="PHONE → PC"
+                                                   FontFamily="{DynamicResource InterExtraBoldFont}"
+                                                   FontSize="12.5"
+                                                   Foreground="{DynamicResource PaperBrush}"
+                                                   Margin="8,0,0,0"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Text="READ WHAT YOU COPIED"
+                                                   FontFamily="{DynamicResource MonoFont}"
+                                                   FontSize="9.5"
+                                                   Foreground="{DynamicResource CyanBrush}"
+                                                   Margin="12,0,0,0"
+                                                   VerticalAlignment="Center" />
                                     </StackPanel>
-                                </StackPanel>
+                                </Border>
 
-                                <TextBlock Text="Pull the latest text from your phone's clipboard into the box below, then copy it on your PC."
-                                           FontSize="12"
-                                           Foreground="#64748B"
-                                           TextWrapping="Wrap"
-                                           Margin="0,12,0,0" />
-
-                                <TextBox Text="{Binding Clipboard.IncomingText, Mode=OneWay}"
-                                         IsReadOnly="True"
-                                         AcceptsReturn="True"
-                                         TextWrapping="Wrap"
-                                         MinHeight="160"
-                                         VerticalContentAlignment="Top"
-                                         VerticalScrollBarVisibility="Auto"
-                                         Padding="10,8"
-                                         Background="#F8FAFC"
-                                         BorderBrush="#CBD5E1"
-                                         BorderThickness="1"
-                                         FontSize="13"
-                                         Margin="0,10,0,0" />
-
-                                <TextBlock Text="Android only lets the app in the foreground read the clipboard. If the read is refused, PC → phone sending still works; reading back needs the phone app in front."
-                                           FontSize="11"
-                                           Foreground="#94A3B8"
-                                           TextWrapping="Wrap"
-                                           Margin="0,8,0,8" />
-
-                                <StackPanel Orientation="Horizontal">
-                                    <Button Content="Read phone clipboard"
-                                            Command="{Binding Clipboard.ReadPhoneCommand}"
-                                            Style="{StaticResource PrimaryButton}"
-                                            Margin="0,0,8,0" />
-                                    <Button Content="Copy to PC"
-                                            Command="{Binding Clipboard.CopyToPcCommand}"
-                                            Style="{StaticResource SecondaryButton}" />
-                                </StackPanel>
-
-                                <Border CornerRadius="8" Padding="12,9" Margin="0,12,0,0">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Setter Property="Background" Value="#EFF6FF" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Clipboard.ReadStatusIsError}" Value="True">
-                                                    <Setter Property="Background" Value="#FEF2F2" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                    <TextBlock Text="{Binding Clipboard.ReadStatus}"
+                                <StackPanel Grid.Row="1" Margin="14,12,14,14">
+                                    <TextBlock Text="Pull the latest text from your phone's clipboard into the box below, then copy it on your PC."
                                                FontSize="12"
-                                               TextWrapping="Wrap">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Foreground" Value="#1E3A8A" />
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               TextWrapping="Wrap" />
+
+                                    <TextBox Text="{Binding Clipboard.IncomingText, Mode=OneWay}"
+                                             Style="{StaticResource InputBox}"
+                                             IsReadOnly="True"
+                                             AcceptsReturn="True"
+                                             TextWrapping="Wrap"
+                                             MinHeight="150"
+                                             VerticalContentAlignment="Top"
+                                             VerticalScrollBarVisibility="Auto"
+                                             Padding="10,8"
+                                             Background="{DynamicResource PaperAltBrush}"
+                                             Margin="0,10,0,0" />
+
+                                    <TextBlock Text="Android only lets the app in the foreground read the clipboard. If the read is refused, PC → phone sending still works; reading back needs the phone app in front."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,8,0,10" />
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="READ PHONE CLIPBOARD"
+                                                Command="{Binding Clipboard.ReadPhoneCommand}"
+                                                Style="{StaticResource PrimaryButton}"
+                                                Margin="0,0,10,0" />
+                                        <Button Content="COPY TO PC"
+                                                Command="{Binding Clipboard.CopyToPcCommand}"
+                                                Style="{StaticResource SecondaryButton}" />
+                                    </StackPanel>
+
+                                    <Border CornerRadius="0" Padding="12,9" Margin="0,14,0,0" BorderBrush="{DynamicResource InkBrush}" BorderThickness="2">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{DynamicResource CyanSoftBrush}" />
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Clipboard.ReadStatusIsError}" Value="True">
-                                                        <Setter Property="Foreground" Value="#991B1B" />
+                                                        <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </Border>
-                            </StackPanel>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding Clipboard.ReadStatus}"
+                                                   FontSize="12"
+                                                   TextWrapping="Wrap">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Clipboard.ReadStatusIsError}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
                         </Border>
                     </Grid>
                 </ScrollViewer>
             </Grid>
 
-            <TextBlock Grid.Row="2"
-                       Text="{Binding AdbPath, StringFormat='adb: {0}'}"
-                       FontSize="10.5"
-                       Foreground="#94A3B8"
-                       Margin="2,10,0,0" />
         </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="{DynamicResource PaperBrush}" Padding="34,6,34,12">
+            <TextBlock Text="{Binding AdbPath, StringFormat='adb: {0}'}"
+                       FontFamily="{DynamicResource MonoFont}"
+                       FontSize="10.5"
+                       Foreground="{DynamicResource InkSoftBrush}" />
+        </Border>
     </Grid>
 </Window>

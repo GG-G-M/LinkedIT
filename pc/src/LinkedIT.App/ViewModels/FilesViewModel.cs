@@ -230,6 +230,9 @@ public sealed class FilesViewModel : INotifyPropertyChanged, IDisposable
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
+    /// <summary>Raised when a user-initiated transfer finishes: (message, direction, isError).</summary>
+    public event Action<string, string, bool>? ActivityLogged;
+
     /// <summary>Keeps the current phone if it is still attached; otherwise picks the first online one.</summary>
     public void SelectDefaultDevice()
     {
@@ -531,10 +534,12 @@ public sealed class FilesViewModel : INotifyPropertyChanged, IDisposable
             Status = lastFailure is null
                 ? $"Sent {sent} item{(sent == 1 ? string.Empty : "s")} to {PhonePath}"
                 : $"Sent {sent} of {localPaths.Count} to {PhonePath} · last error: {lastFailure}";
+            ActivityLogged?.Invoke(Status, "PC → Phone", lastFailure is not null);
         }
         catch (Exception ex)
         {
             Status = $"Files error: {ex.Message}";
+            ActivityLogged?.Invoke(Status, "PC → Phone", true);
         }
         finally
         {
@@ -603,10 +608,12 @@ public sealed class FilesViewModel : INotifyPropertyChanged, IDisposable
             Status = lastFailure is null
                 ? $"Pulled {pulled} item{(pulled == 1 ? string.Empty : "s")} to {PcPath}"
                 : $"Pulled {pulled} of {entries.Count} to {PcPath} · last error: {lastFailure}";
+            ActivityLogged?.Invoke(Status, "Phone → PC", lastFailure is not null);
         }
         catch (Exception ex)
         {
             Status = $"Files error: {ex.Message}";
+            ActivityLogged?.Invoke(Status, "Phone → PC", true);
         }
         finally
         {
