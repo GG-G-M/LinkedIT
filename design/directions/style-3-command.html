@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIT — Direction 3: Dark Command Center</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style-3-command.css">
+</head>
+<body>
+
+<!-- ======================= DESKTOP 1440 ======================= -->
+<div class="desktop-shell">
+  <header class="cmdbar">
+    <div class="cmd-brand"><span data-brand></span>LINKED<i>/</i>IT <i>—</i> CONSOLE</div>
+    <span class="cmd-live"><span class="dot"></span>LINK ACTIVE</span>
+    <div class="cmd-clock">
+      <span>HOST <b>DESKTOP-GIL</b></span>
+      <span>2026-12-30 <b>14:32:08 PHT</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <span class="tab active"><span data-icon="home"></span>Overview</span>
+    <span class="tab"><span data-icon="devices"></span>Devices</span>
+    <span class="tab"><span data-icon="folder"></span>Files</span>
+    <span class="tab"><span data-icon="clipboard"></span>Clipboard</span>
+    <span class="tab"><span data-icon="mirror"></span>Mirror</span>
+    <span class="tab"><span data-icon="settings"></span>Modules</span>
+    <div class="tabs-meta">
+      <span>USB 3.2 <b>5 Gbps</b></span>
+      <span>PROTOCOL <b>v1</b></span>
+      <span>APP <b>0.2.2</b></span>
+    </div>
+  </nav>
+
+  <main class="console">
+    <div class="strip">
+      <div class="cell">
+        <div class="cell-ico"><span data-icon="devices"></span></div>
+        <div><div class="cell-label">Connected</div><div class="cell-val">1 <small>/ 3 devices</small></div></div>
+      </div>
+      <div class="cell">
+        <div class="cell-ico"><span data-icon="usb"></span></div>
+        <div><div class="cell-label">Transport</div><div class="cell-val">USB 3.2 <small>stable</small></div></div>
+      </div>
+      <div class="cell">
+        <div class="cell-ico"><span data-icon="battery"></span></div>
+        <div><div class="cell-label">Phone battery</div><div class="cell-val">76% <small>charging</small></div></div>
+      </div>
+      <div class="cell">
+        <div class="cell-ico"><span data-icon="arrowUp"></span></div>
+        <div><div class="cell-label">Transfers today</div><div class="cell-val">3 <small>1 in progress</small></div></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <section class="panel">
+        <div class="panel-head"><span>Target device</span><b>adb · authorized</b></div>
+        <div class="panel-body">
+          <div class="target">
+            <div class="target-ico"><span data-icon="phone"></span></div>
+            <div>
+              <div class="target-name">Redmi Turbo 5 Max</div>
+              <div class="target-sub">Android 17 · HyperOS 4 · 12 GB RAM · 256 GB</div>
+            </div>
+            <span class="badge">ONLINE</span>
+          </div>
+
+          <div class="gauges">
+            <div>
+              <div class="gauge-top"><span>Battery</span><b>76%</b></div>
+              <div class="bar green"><span style="width:76%"></span></div>
+            </div>
+            <div>
+              <div class="gauge-top"><span>Storage</span><b>118 / 256 GB</b></div>
+              <div class="bar"><span style="width:46%"></span></div>
+            </div>
+            <div>
+              <div class="gauge-top"><span>Memory</span><b>7.2 / 12 GB</b></div>
+              <div class="bar amber"><span style="width:60%"></span></div>
+            </div>
+            <div>
+              <div class="gauge-top"><span>USB power</span><b>480 mA</b></div>
+              <div class="bar"><span style="width:32%"></span></div>
+            </div>
+          </div>
+
+          <div class="spark">
+            <div class="spark-head"><span>Throughput · last 60 s</span><b>42.8 MB/s peak</b></div>
+            <div class="spark-bars">
+              <i style="height:18%"></i><i style="height:26%"></i><i style="height:22%"></i><i style="height:34%"></i>
+              <i style="height:30%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:60%"></i>
+              <i style="height:54%"></i><i style="height:70%"></i><i style="height:65%"></i><i style="height:82%"></i>
+              <i style="height:74%"></i><i style="height:90%"></i><i style="height:84%"></i><i style="height:100%"></i>
+              <i style="height:78%"></i><i style="height:88%"></i><i style="height:62%"></i><i style="height:70%"></i>
+              <i style="height:56%"></i><i style="height:64%"></i><i style="height:52%"></i><i style="height:42%"></i>
+            </div>
+            <div class="spark-axis"><span>-60s</span><span>-45s</span><span>-30s</span><span>-15s</span><span>now</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><span>Event log</span><b>4 entries</b></div>
+        <div class="log">
+          <div class="log-row"><span class="t">14:30:41</span><span class="lvl ok">OK</span><span class="msg">LinkedIT-0.2.2.apk → phone (2.4 MB)</span></div>
+          <div class="log-row"><span class="t">14:30:38</span><span class="lvl info">INFO</span><span class="msg">Transfer session opened · 42.8 MB/s</span></div>
+          <div class="log-row"><span class="t">14:20:12</span><span class="lvl ok">OK</span><span class="msg">Clipboard pushed: “Standup notes…”</span></div>
+          <div class="log-row"><span class="t">14:13:05</span><span class="lvl warn">WARN</span><span class="msg">Gmail notification mirrored (4 queued)</span></div>
+          <div class="log-row"><span class="t">14:02:19</span><span class="lvl info">INFO</span><span class="msg">Device attached on USB 3.2 · adb authorized</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="cols" style="flex:none;">
+      <section class="panel">
+        <div class="panel-head"><span>Module host</span><b>4 of 6 running</b></div>
+        <table class="mods">
+          <tr><td>01</td><td>files</td><td>v1.0.0 · manifest ok</td><td><span class="state">RUNNING</span></td></tr>
+          <tr><td>02</td><td>clipboard</td><td>v1.0.0 · manifest ok</td><td><span class="state">RUNNING</span></td></tr>
+          <tr><td>03</td><td>mirror</td><td>v0.2.0 · waiting for device</td><td><span class="state idle">IDLE</span></td></tr>
+          <tr><td>04</td><td>webcam</td><td>v0.2.0 · device ready</td><td><span class="state">RUNNING</span></td></tr>
+        </table>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><span>Quick ops</span><b>6 commands</b></div>
+        <div class="ops">
+          <div class="op primary focus"><span data-icon="arrowUp"></span>Send file</div>
+          <div class="op"><span data-icon="arrowDown"></span>Pull file</div>
+          <div class="op"><span data-icon="clipboard"></span>Push clip</div>
+          <div class="op"><span data-icon="mirror"></span>Mirror</div>
+          <div class="op"><span data-icon="camera"></span>Webcam</div>
+          <div class="op"><span data-icon="record"></span>Record</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= MOBILE 390 ======================= -->
+<div class="mobile-shell">
+  <header class="m-head">
+    <span data-brand></span>
+    <span class="name">LINKED/IT</span>
+    <span class="live"><span class="dot"></span>USB 3.2</span>
+  </header>
+  <div class="m-body">
+    <div class="m-target">
+      <div class="target-ico"><span data-icon="phone"></span></div>
+      <div style="flex:1; min-width:0;">
+        <div class="target-name">Redmi Turbo 5 Max</div>
+        <div class="target-sub">Android 17 · HyperOS 4</div>
+      </div>
+      <span class="badge">ONLINE</span>
+    </div>
+
+    <div class="m-stats">
+      <div class="m-stat"><span>Battery</span><b>76% <small>charging</small></b></div>
+      <div class="m-stat"><span>Transport</span><b>USB 3.2</b></div>
+      <div class="m-stat"><span>Storage</span><b>118<small>/256 GB</small></b></div>
+      <div class="m-stat"><span>Transfers</span><b>3 <small>done</small></b></div>
+    </div>
+
+    <div class="m-sec"><span>Quick ops</span><b>6 ready</b></div>
+    <div class="m-grid">
+      <div class="m-op primary"><span data-icon="arrowUp"></span>Send file</div>
+      <div class="m-op"><span data-icon="arrowDown"></span>Pull file</div>
+      <div class="m-op"><span data-icon="clipboard"></span>Clipboard</div>
+      <div class="m-op"><span data-icon="bell"></span>Alerts</div>
+      <div class="m-op"><span data-icon="mirror"></span>Mirror</div>
+      <div class="m-op"><span data-icon="camera"></span>Webcam</div>
+    </div>
+
+    <div class="m-sec"><span>Event log</span><b>live</b></div>
+    <div class="m-log">
+      <div class="log-row"><span class="t">14:30:41</span><span class="lvl ok">OK</span><span class="msg">v0.2.2 APK sent</span></div>
+      <div class="log-row"><span class="t">14:30:38</span><span class="lvl info">INFO</span><span class="msg">Session opened · 42.8 MB/s</span></div>
+      <div class="log-row"><span class="t">14:20:12</span><span class="lvl ok">OK</span><span class="msg">Clipboard pushed</span></div>
+      <div class="log-row"><span class="t">14:13:05</span><span class="lvl warn">WARN</span><span class="msg">Gmail mirrored</span></div>
+    </div>
+  </div>
+
+  <div class="m-bar">
+    <div class="op primary"><span data-icon="arrowUp"></span>Send file</div>
+    <div class="op icon" aria-label="More"><span data-icon="plus"></span></div>
+  </div>
+</div>
+
+<script src="icons.js"></script>
+</body>
+</html>

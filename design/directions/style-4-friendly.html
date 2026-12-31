@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIT — Direction 4: Friendly Consumer</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style-4-friendly.css">
+</head>
+<body>
+
+<!-- ======================= DESKTOP 1440 ======================= -->
+<div class="desktop-shell">
+  <header class="nav">
+    <div class="nav-brand"><span data-brand></span>LinkedIT</div>
+    <div class="nav-links">
+      <span class="active">Home</span>
+      <span>Devices</span>
+      <span>Files</span>
+      <span>Clipboard</span>
+      <span>Tools</span>
+    </div>
+    <div class="nav-you">GG</div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <section class="hello">
+        <div>
+          <div class="kicker">Good afternoon, Gil</div>
+          <h1>Your phone is ready<br>whenever you are.</h1>
+          <p>Redmi Turbo 5 Max is connected over USB. Send a file, grab a photo or share your clipboard in one tap.</p>
+        </div>
+        <div class="hero-cta">
+          <button class="big-btn focus"><span data-icon="arrowUp"></span>Send something</button>
+          <button class="ghost-btn"><span data-icon="folder"></span>Open files</button>
+        </div>
+      </section>
+
+      <section class="device">
+        <div class="device-top"><span class="dot"></span>Connected · USB 3.2</div>
+        <div class="device-main">
+          <div class="ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="9"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#EC6A3A" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="63.3"/>
+            </svg>
+            <div class="val">76%<small>battery</small></div>
+          </div>
+          <div class="device-copy">
+            <h2>Redmi Turbo 5 Max</h2>
+            <p>Android 17 · HyperOS 4</p>
+          </div>
+        </div>
+        <div class="device-chips">
+          <span>Protocol v1</span><span>Charging slowly</span><span>3 transfers today</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-row">
+      <h3>What would you like to do?</h3>
+      <a href="#">See all tools</a>
+    </div>
+    <div class="dos">
+      <div class="do">
+        <div class="do-ico"><span data-icon="arrowUp"></span></div>
+        <div><h4>Send a file</h4><p>From this PC to your phone</p></div>
+      </div>
+      <div class="do">
+        <div class="do-ico teal"><span data-icon="arrowDown"></span></div>
+        <div><h4>Grab from phone</h4><p>Photos, downloads and more</p></div>
+      </div>
+      <div class="do">
+        <div class="do-ico sand"><span data-icon="clipboard"></span></div>
+        <div><h4>Share clipboard</h4><p>Copy here, paste there</p></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <section class="card">
+        <h5>Recently</h5>
+        <div class="recent">
+          <div class="recent-ico"><span data-icon="arrowUp"></span></div>
+          <div style="flex:1;"><b>LinkedIT-0.2.2.apk</b><span>Sent to Redmi Turbo 5 Max · 2 min ago</span></div>
+        </div>
+        <div class="recent">
+          <div class="recent-ico"><span data-icon="clipboard"></span></div>
+          <div style="flex:1;"><b>Standup notes: ship v0.2.2</b><span>Clipboard · 12 min ago</span></div>
+        </div>
+        <div class="recent">
+          <div class="recent-ico"><span data-icon="bell"></span></div>
+          <div style="flex:1;"><b>Gmail · PR review requested</b><span>Mirrored from phone · 19 min ago</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h5>Your other devices</h5>
+        <div class="others">
+          <div class="other"><div>Huawei MatePad<small>Wi-Fi · not paired</small></div><span class="off">Offline</span></div>
+          <div class="other"><div>Tecno Spark 10 C<small>USB debugging off</small></div><span class="off">Offline</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= MOBILE 390 ======================= -->
+<div class="mobile-shell">
+  <header class="m-top">
+    <span data-brand></span><b>LinkedIT</b>
+    <span class="you">GG</span>
+  </header>
+  <div class="m-content">
+    <h1>Hi Gil,<br>your phone is ready.</h1>
+    <p class="lead">Connected over USB · Android 17</p>
+
+    <div class="m-device">
+      <div class="ring">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="9"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#EC6A3A" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="63.3"/>
+        </svg>
+        <div class="val">76%</div>
+      </div>
+      <div>
+        <h3>Redmi Turbo 5 Max</h3>
+        <p>HyperOS 4 · 3 transfers today</p>
+        <div class="chips"><span>USB 3.2</span><span>Protocol v1</span></div>
+      </div>
+    </div>
+
+    <div class="m-sec">What would you like to do?</div>
+    <div class="m-dos">
+      <div class="m-do">
+        <div class="do-ico"><span data-icon="arrowUp"></span></div>
+        <div><h4>Send a file</h4><p>From this phone to your PC</p></div>
+        <span class="go"><span data-icon="chevronRight"></span></span>
+      </div>
+      <div class="m-do">
+        <div class="do-ico teal"><span data-icon="arrowDown"></span></div>
+        <div><h4>Grab from PC</h4><p>Photos, documents and more</p></div>
+        <span class="go"><span data-icon="chevronRight"></span></span>
+      </div>
+      <div class="m-do">
+        <div class="do-ico sand"><span data-icon="clipboard"></span></div>
+        <div><h4>Share clipboard</h4><p>Copy here, paste there</p></div>
+        <span class="go"><span data-icon="chevronRight"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-bar">
+    <button class="big-btn"><span data-icon="arrowUp"></span>Send something</button>
+    <button class="round" aria-label="More"><span data-icon="plus"></span></button>
+  </div>
+</div>
+
+<script src="icons.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIT — Notifications mockup</title>
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<!-- ======================= DESKTOP 1440 ======================= -->
+<div class="desktop-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" data-brand data-bg="#163A6B"></span>
+      <div class="brand-name">Linked<span>IT</span></div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item" href="home.html"><span data-icon="home"></span>Home</a>
+      <a class="nav-item" href="connect.html"><span data-icon="devices"></span>Devices</a>
+      <a class="nav-item" href="files.html"><span data-icon="folder"></span>Files</a>
+      <a class="nav-item" href="clipboard.html"><span data-icon="clipboard"></span>Clipboard</a>
+      <a class="nav-item active" href="notifications.html"><span data-icon="bell"></span>Notifications</a>
+      <div class="nav-label">Tools</div>
+      <a class="nav-item" href="#"><span data-icon="mirror"></span>Screen mirror</a>
+      <a class="nav-item" href="#"><span data-icon="camera"></span>Webcam</a>
+      <a class="nav-item" href="#"><span data-icon="record"></span>Recorder</a>
+      <div class="nav-label">System</div>
+      <a class="nav-item" href="#"><span data-icon="settings"></span>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-device"><span class="dot"></span>Redmi Turbo 5 Max · USB</div>
+      <div>LinkedIT 0.2.2 · Protocol v1</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <h1>Notifications</h1>
+        <p class="subtitle">Your phone's alerts, on your PC. Reply, dismiss, or open them on the phone.</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-secondary btn-sm"><span data-icon="bell"></span>Mute Redmi</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card" style="grid-column: span 8">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">Today</h2>
+            <div class="tiny muted" style="margin-top:2px;">4 alerts mirrored from Redmi Turbo 5 Max</div>
+          </div>
+          <div class="segmented">
+            <button class="seg-btn active">All</button>
+            <button class="seg-btn">Unread</button>
+            <button class="seg-btn">Muted</button>
+          </div>
+        </div>
+
+        <div class="notif-row selected-row">
+          <div class="notif-icon"><span data-icon="mail"></span></div>
+          <div class="grow">
+            <div class="notif-head"><span class="notif-app">Gmail</span><span class="notif-time">· 2 min ago</span></div>
+            <div class="notif-title">Alex Rivera · PR review requested</div>
+            <div class="notif-text">Could you take a look at GG-G-M/LinkedIT #14 when you get a chance?</div>
+            <div class="notif-actions">
+              <button class="btn btn-primary btn-sm"><span data-icon="external"></span>Open on phone</button>
+              <button class="btn btn-secondary btn-sm"><span data-icon="x"></span>Dismiss</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="notif-row">
+          <div class="notif-icon"><span data-icon="message"></span></div>
+          <div class="grow">
+            <div class="notif-head"><span class="notif-app">Messages</span><span class="notif-time">· Maya · 14 min ago</span></div>
+            <div class="notif-title">Maya</div>
+            <div class="notif-text">On my way, 10 mins.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm"><span data-icon="x"></span>Dismiss</button>
+        </div>
+
+        <div class="notif-row">
+          <div class="notif-icon"><span data-icon="battery"></span></div>
+          <div class="grow">
+            <div class="notif-head"><span class="notif-app">HyperOS</span><span class="notif-time">· System · 28 min ago</span></div>
+            <div class="notif-title">Battery saver is on</div>
+            <div class="notif-text">23% left. Tap to turn battery saver off.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm"><span data-icon="x"></span>Dismiss</button>
+        </div>
+
+        <div class="notif-row">
+          <div class="notif-icon"><span data-icon="calendar"></span></div>
+          <div class="grow">
+            <div class="notif-head"><span class="notif-app">Calendar</span><span class="notif-time">· 35 min ago</span></div>
+            <div class="notif-title">Standup in 10 minutes</div>
+            <div class="notif-text">Daily standup · 3:30 PM – 3:45 PM</div>
+          </div>
+          <button class="btn btn-secondary btn-sm"><span data-icon="x"></span>Dismiss</button>
+        </div>
+      </section>
+
+      <div style="grid-column: span 4; display:flex; flex-direction:column; gap:20px;">
+        <section class="card">
+          <div class="card-head" style="margin-bottom:4px;">
+            <h2 class="section-title">Unread</h2>
+            <span class="pill pill-ok"><span class="dot"></span>0</span>
+          </div>
+          <div class="empty-state">
+            <div class="empty-ico"><span data-icon="check"></span></div>
+            <div class="empty-title">You're all caught up</div>
+            <div class="empty-text">No unread notifications from Redmi Turbo 5 Max.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head" style="margin-bottom:8px;">
+            <h2 class="section-title">Mirroring</h2>
+          </div>
+          <div class="row between" style="padding:8px 0;">
+            <div><div class="module-title">Mirror phone alerts</div><div class="activity-time">Gmail, Messages, HyperOS</div></div>
+            <div class="switch"></div>
+          </div>
+          <div class="divider" style="margin:6px 0;"></div>
+          <div class="row between" style="padding:8px 0;">
+            <div><div class="module-title">Dismiss on phone when cleared here</div><div class="activity-time">Keeps both sides in sync</div></div>
+            <div class="switch off"></div>
+          </div>
+          <div class="alert alert-info" style="margin-top:12px; padding:12px;">
+            <span data-icon="shield"></span>
+            <div class="small">Needs the LinkedIT foreground service on Android 13+.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= MOBILE 390 ======================= -->
+<div class="mobile-shell">
+  <header class="mobile-top">
+    <div class="mobile-top-left">
+      <span class="brand-mark" data-brand></span>
+      <div>
+        <div class="mobile-top-title">Linked<span>IT</span></div>
+        <div class="mobile-top-sub">Notifications</div>
+      </div>
+    </div>
+    <button class="mobile-icon-btn" aria-label="Notification settings"><span data-icon="bell"></span></button>
+  </header>
+
+  <div class="mobile-tabs">
+    <span class="mobile-tab active">All</span>
+    <span class="mobile-tab">Unread · 0</span>
+    <span class="mobile-tab">Muted</span>
+  </div>
+
+  <div class="mobile-content">
+    <section class="card" style="padding:6px;">
+      <div class="notif-row selected-row">
+        <div class="notif-icon"><span data-icon="mail"></span></div>
+        <div class="grow">
+          <div class="notif-head"><span class="notif-app">Gmail</span><span class="notif-time">· 2 min ago</span></div>
+          <div class="notif-title">Alex Rivera</div>
+          <div class="notif-text">PR review requested on GG-G-M/LinkedIT #14</div>
+        </div>
+      </div>
+      <div class="notif-row">
+        <div class="notif-icon"><span data-icon="message"></span></div>
+        <div class="grow">
+          <div class="notif-head"><span class="notif-app">Messages</span><span class="notif-time">· 14 min ago</span></div>
+          <div class="notif-title">Maya</div>
+          <div class="notif-text">On my way, 10 mins.</div>
+        </div>
+      </div>
+      <div class="notif-row">
+        <div class="notif-icon"><span data-icon="battery"></span></div>
+        <div class="grow">
+          <div class="notif-head"><span class="notif-app">HyperOS</span><span class="notif-time">· 28 min ago</span></div>
+          <div class="notif-title">Battery saver is on</div>
+          <div class="notif-text">23% left. Tap to turn battery saver off.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="empty-state" style="padding:8px 6px;">
+        <div class="empty-ico"><span data-icon="check"></span></div>
+        <div class="empty-title">You're all caught up</div>
+        <div class="empty-text">No more notifications today from Redmi Turbo 5 Max.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn btn-primary"><span data-icon="external"></span>Open on phone</button>
+    <button class="btn btn-secondary" aria-label="Dismiss notification"><span data-icon="x"></span></button>
+  </div>
+</div>
+
+<script src="icons.js"></script>
+</body>
+</html>

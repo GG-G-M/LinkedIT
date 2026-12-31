@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIT — Connect mockup</title>
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<!-- ======================= DESKTOP 1440 ======================= -->
+<div class="desktop-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" data-brand data-bg="#163A6B"></span>
+      <div class="brand-name">Linked<span>IT</span></div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item" href="home.html"><span data-icon="home"></span>Home</a>
+      <a class="nav-item active" href="connect.html"><span data-icon="devices"></span>Devices</a>
+      <a class="nav-item" href="files.html"><span data-icon="folder"></span>Files</a>
+      <a class="nav-item" href="clipboard.html"><span data-icon="clipboard"></span>Clipboard</a>
+      <a class="nav-item" href="notifications.html"><span data-icon="bell"></span>Notifications</a>
+      <div class="nav-label">Tools</div>
+      <a class="nav-item" href="#"><span data-icon="mirror"></span>Screen mirror</a>
+      <a class="nav-item" href="#"><span data-icon="camera"></span>Webcam</a>
+      <a class="nav-item" href="#"><span data-icon="record"></span>Recorder</a>
+      <div class="nav-label">System</div>
+      <a class="nav-item" href="#"><span data-icon="settings"></span>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-device"><span class="dot"></span>Redmi Turbo 5 Max · USB</div>
+      <div>LinkedIT 0.2.2 · Protocol v1</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <h1>Connect a device</h1>
+        <p class="subtitle">Plug in over USB for the fastest link, or pair over Wi-Fi. No Google account needed.</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-secondary btn-sm"><span data-icon="shield"></span>Connection help</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div style="grid-column: span 7; display:flex; flex-direction:column; gap:20px;">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-title">Detected on USB</h2>
+            <span class="eyebrow">1 ready</span>
+          </div>
+          <div class="device-row">
+            <div class="device-ico"><span data-icon="phone"></span></div>
+            <div class="grow">
+              <div class="device-name">Redmi Turbo 5 Max</div>
+              <div class="device-sub">Android 17 · HyperOS 4 · Serial B6WS…CAGE</div>
+            </div>
+            <span class="pill pill-ok"><span class="dot"></span>Ready</span>
+          </div>
+          <div class="row" style="margin-top:14px;">
+            <button class="btn btn-primary"><span data-icon="link"></span>Connect Redmi Turbo 5 Max</button>
+            <span class="small muted">Already authorized on this PC</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-title">Before connecting</h2>
+            <span class="tiny muted">HyperOS checklist</span>
+          </div>
+          <div class="checklist">
+            <div class="check-row">
+              <span class="check-box done"><span data-icon="check"></span></span>
+              <div><div class="check-title">Developer options</div><div class="check-desc">Tap Build number 7 times in Settings → About phone.</div></div>
+            </div>
+            <div class="check-row">
+              <span class="check-box done"><span data-icon="check"></span></span>
+              <div><div class="check-title">USB debugging</div><div class="check-desc">Allow the “Allow USB debugging?” prompt on the phone.</div></div>
+            </div>
+            <div class="check-row">
+              <span class="check-box warn"><span data-icon="alert"></span></span>
+              <div class="grow"><div class="check-title">USB debugging (Security settings)</div><div class="check-desc">Required on HyperOS for mirror touch and key input.</div></div>
+              <span class="pill pill-warn">Needed for mirror</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-title">Wi-Fi pairing</h2>
+            <span class="pill pill-err"><span class="dot"></span>Disconnected</span>
+          </div>
+          <div class="alert alert-err">
+            <span data-icon="alert"></span>
+            <div class="grow">
+              <strong>Wi-Fi debugging disconnected</strong>
+              The phone rebooted or changed networks. Re-pair with a fresh 6-digit code to reconnect.
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px;">
+            <button class="btn btn-secondary"><span data-icon="wifi"></span>Pair with a code</button>
+            <span class="small muted">adb pair 192.168.1.24:37721</span>
+          </div>
+        </section>
+      </div>
+
+      <div style="grid-column: span 5; display:flex; flex-direction:column; gap:20px;">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-title">How it connects</h2>
+            <span class="tiny muted">About 30 seconds</span>
+          </div>
+          <div class="stack">
+            <div class="row gap-12" style="align-items:flex-start;">
+              <div class="icon-tile">1</div>
+              <div><div class="check-title">Plug in a USB cable</div><div class="check-desc">Use a data cable, not charge-only. Wireless works too once paired.</div></div>
+            </div>
+            <div class="row gap-12" style="align-items:flex-start;">
+              <div class="icon-tile">2</div>
+              <div><div class="check-title">Allow USB debugging</div><div class="check-desc">Keep “Always allow from this computer” ticked.</div></div>
+            </div>
+            <div class="row gap-12" style="align-items:flex-start;">
+              <div class="icon-tile">3</div>
+              <div><div class="check-title">LinkedIT connects</div><div class="check-desc">Files, clipboard and notifications come online together.</div></div>
+            </div>
+          </div>
+          <div class="alert alert-info" style="margin-top:16px;">
+            <span data-icon="shield"></span>
+            <div><strong>No account, no vendor app</strong>Everything runs locally over adb and your Wi-Fi network.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head" style="margin-bottom:8px">
+            <h2 class="section-title">Saved devices</h2>
+            <span class="tiny muted">2 devices</span>
+          </div>
+          <div class="row between" style="padding:9px 0">
+            <div class="row gap-10">
+              <div class="activity-ico"><span data-icon="tablet"></span></div>
+              <div><div class="module-title">Huawei MatePad</div><div class="activity-time">Wi-Fi · not paired</div></div>
+            </div>
+            <span class="pill pill-neutral">Offline</span>
+          </div>
+          <div class="divider" style="margin:6px 0"></div>
+          <div class="row between" style="padding:9px 0">
+            <div class="row gap-10">
+              <div class="activity-ico"><span data-icon="phone"></span></div>
+              <div><div class="module-title">Tecno Spark 10 C</div><div class="activity-time">USB debugging off</div></div>
+            </div>
+            <span class="pill pill-neutral">Offline</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= MOBILE 390 ======================= -->
+<div class="mobile-shell">
+  <header class="mobile-top">
+    <div class="mobile-top-left">
+      <span class="brand-mark" data-brand></span>
+      <div>
+        <div class="mobile-top-title">Linked<span>IT</span></div>
+        <div class="mobile-top-sub">Connect a device</div>
+      </div>
+    </div>
+    <button class="mobile-icon-btn" aria-label="Connection help"><span data-icon="shield"></span></button>
+  </header>
+
+  <div class="mobile-content">
+    <section class="card">
+      <div class="card-head">
+        <h2 class="section-title">Detected on USB</h2>
+        <span class="pill pill-ok"><span class="dot"></span>Ready</span>
+      </div>
+      <div class="device-row" style="border:none; padding:0;">
+        <div class="device-ico"><span data-icon="phone"></span></div>
+        <div class="grow">
+          <div class="device-name">Redmi Turbo 5 Max</div>
+          <div class="device-sub">Android 17 · HyperOS 4 · Serial B6WS…CAGE</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="section-title">Before connecting</h2>
+        <span class="tiny muted">3 steps</span>
+      </div>
+      <div class="checklist">
+        <div class="check-row">
+          <span class="check-box done"><span data-icon="check"></span></span>
+          <div><div class="check-title">Developer options</div><div class="check-desc">Tap Build number 7 times in About phone.</div></div>
+        </div>
+        <div class="check-row">
+          <span class="check-box done"><span data-icon="check"></span></span>
+          <div><div class="check-title">USB debugging</div><div class="check-desc">Allow the “Allow USB debugging?” prompt.</div></div>
+        </div>
+        <div class="check-row">
+          <span class="check-box warn"><span data-icon="alert"></span></span>
+          <div><div class="check-title">USB debugging (Security settings)</div><div class="check-desc">Needed on HyperOS for mirror touch and key input.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="alert alert-err" style="flex-direction:column;">
+      <div class="row gap-8" style="align-items:flex-start;">
+        <span data-icon="alert"></span>
+        <div><strong>Wi-Fi debugging disconnected</strong>The phone rebooted or changed networks. Re-pair with a fresh 6-digit code.</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" style="align-self:flex-start;"><span data-icon="wifi"></span>Pair with a code</button>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn btn-primary"><span data-icon="link"></span>Connect Redmi Turbo 5 Max</button>
+  </div>
+</div>
+
+<script src="icons.js"></script>
+</body>
+</html>

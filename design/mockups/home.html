@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIT — Home mockup</title>
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<!-- ======================= DESKTOP 1440 ======================= -->
+<div class="desktop-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" data-brand data-bg="#163A6B"></span>
+      <div class="brand-name">Linked<span>IT</span></div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" href="home.html"><span data-icon="home"></span>Home</a>
+      <a class="nav-item" href="connect.html"><span data-icon="devices"></span>Devices</a>
+      <a class="nav-item" href="files.html"><span data-icon="folder"></span>Files</a>
+      <a class="nav-item" href="clipboard.html"><span data-icon="clipboard"></span>Clipboard</a>
+      <a class="nav-item" href="notifications.html"><span data-icon="bell"></span>Notifications</a>
+      <div class="nav-label">Tools</div>
+      <a class="nav-item" href="#"><span data-icon="mirror"></span>Screen mirror</a>
+      <a class="nav-item" href="#"><span data-icon="camera"></span>Webcam</a>
+      <a class="nav-item" href="#"><span data-icon="record"></span>Recorder</a>
+      <div class="nav-label">System</div>
+      <a class="nav-item" href="#"><span data-icon="settings"></span>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-device"><span class="dot"></span>Redmi Turbo 5 Max · USB</div>
+      <div>LinkedIT 0.2.2 · Protocol v1</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <h1>Home</h1>
+        <p class="subtitle">Redmi Turbo 5 Max is connected over USB. Everything is ready to go.</p>
+      </div>
+      <div class="head-actions">
+        <span class="pill pill-ok"><span class="dot"></span>Connected · USB</span>
+        <button class="btn btn-secondary btn-sm"><span data-icon="refresh"></span>Refresh</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="hero">
+        <div>
+          <div class="eyebrow" style="color:#9CC7E8">Connected phone</div>
+          <h2>Redmi Turbo 5 Max</h2>
+          <p class="sub">Android 17 · HyperOS 4 · Battery 76% · ADB authorized</p>
+          <div class="hero-chips">
+            <span class="chip-dark"><span data-icon="usb"></span>USB 3.2</span>
+            <span class="chip-dark"><span data-icon="link"></span>Protocol v1</span>
+            <span class="chip-dark"><span data-icon="battery"></span>76%</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary is-focus-dark"><span data-icon="arrowUp"></span>Send a file</button>
+            <button class="btn btn-ghost-light"><span data-icon="mirror"></span>Start mirror</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg width="220" height="150" viewBox="0 0 220 150" fill="none">
+            <rect x="12" y="22" width="98" height="66" rx="8" stroke="#F8FAFC" stroke-width="3"/>
+            <path d="M0 98h122" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+            <rect x="146" y="8" width="52" height="96" rx="11" stroke="#38BDF8" stroke-width="3"/>
+            <path d="M164 91h16" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M110 55c16 0 20 14 36 14" stroke="#38BDF8" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <circle cx="110" cy="55" r="4" fill="#38BDF8"/>
+            <circle cx="146" cy="69" r="4" fill="#38BDF8"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="card" style="grid-column: span 8">
+        <div class="card-head">
+          <h2 class="section-title">Quick actions</h2>
+          <span class="tiny muted">6 tools ready</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-card">
+            <div class="icon-tile"><span data-icon="folder"></span></div>
+            <div><div class="module-title">Files</div><div class="module-desc">Send and pull files</div></div>
+          </div>
+          <div class="module-card">
+            <div class="icon-tile"><span data-icon="clipboard"></span></div>
+            <div><div class="module-title">Clipboard</div><div class="module-desc">Sync text both ways</div></div>
+          </div>
+          <div class="module-card">
+            <div class="icon-tile"><span data-icon="bell"></span></div>
+            <div><div class="module-title">Notifications</div><div class="module-desc">Phone alerts on your PC</div></div>
+          </div>
+          <div class="module-card">
+            <div class="icon-tile"><span data-icon="camera"></span></div>
+            <div><div class="module-title">Webcam</div><div class="module-desc">Use your phone camera</div></div>
+          </div>
+          <div class="module-card">
+            <div class="icon-tile"><span data-icon="mirror"></span></div>
+            <div><div class="module-title">Screen mirror</div><div class="module-desc">Control phone on screen</div></div>
+          </div>
+          <div class="module-card">
+            <div class="icon-tile"><span data-icon="record"></span></div>
+            <div><div class="module-title">Recorder</div><div class="module-desc">Capture phone screen</div></div>
+          </div>
+        </div>
+      </section>
+
+      <div style="grid-column: span 4; display:flex; flex-direction:column; gap:20px;">
+        <section class="card">
+          <div class="card-head" style="margin-bottom:6px">
+            <h2 class="section-title">Recent activity</h2>
+            <span class="tiny muted">Today</span>
+          </div>
+          <div class="activity-row">
+            <div class="activity-ico"><span data-icon="arrowUp"></span></div>
+            <div class="grow"><div class="activity-text">LinkedIT-0.2.2.apk sent to phone</div><div class="activity-time">2 min ago · 2.4 MB</div></div>
+          </div>
+          <div class="activity-row">
+            <div class="activity-ico"><span data-icon="clipboard"></span></div>
+            <div class="grow"><div class="activity-text">Clipboard sent: “Standup notes: ship v0.2.2…”</div><div class="activity-time">12 min ago · PC → Phone</div></div>
+          </div>
+          <div class="activity-row">
+            <div class="activity-ico"><span data-icon="bell"></span></div>
+            <div class="grow"><div class="activity-text">Gmail · PR review requested on LinkedIT #14</div><div class="activity-time">19 min ago · Mirrored</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head" style="margin-bottom:10px">
+            <h2 class="section-title">Other devices</h2>
+            <span class="tiny muted">2 saved</span>
+          </div>
+          <div class="row between" style="padding:8px 0">
+            <div><div class="module-title">Huawei MatePad</div><div class="activity-time">Wi-Fi · not paired</div></div>
+            <span class="pill pill-neutral">Offline</span>
+          </div>
+          <div class="divider" style="margin:6px 0"></div>
+          <div class="row between" style="padding:8px 0">
+            <div><div class="module-title">Tecno Spark 10 C</div><div class="activity-time">USB debugging off</div></div>
+            <span class="pill pill-neutral">Offline</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= MOBILE 390 ======================= -->
+<div class="mobile-shell">
+  <header class="mobile-top">
+    <div class="mobile-top-left">
+      <span class="brand-mark" data-brand></span>
+      <div>
+        <div class="mobile-top-title">Linked<span>IT</span></div>
+        <div class="mobile-top-sub">Home</div>
+      </div>
+    </div>
+    <button class="mobile-icon-btn" aria-label="Refresh"><span data-icon="refresh"></span></button>
+  </header>
+
+  <div class="mobile-tabs">
+    <span class="mobile-tab active"><span data-icon="home"></span>Home</span>
+    <span class="mobile-tab"><span data-icon="folder"></span>Files</span>
+    <span class="mobile-tab"><span data-icon="clipboard"></span>Clipboard</span>
+    <span class="mobile-tab"><span data-icon="bell"></span>Alerts</span>
+  </div>
+
+  <div class="mobile-content">
+    <section class="hero">
+      <div>
+        <div class="eyebrow" style="color:#9CC7E8">Connected phone</div>
+        <h2>Redmi Turbo 5 Max</h2>
+        <p class="sub">Android 17 · HyperOS 4 · Battery 76%</p>
+        <div class="hero-chips">
+          <span class="chip-dark"><span data-icon="usb"></span>USB</span>
+          <span class="chip-dark"><span data-icon="link"></span>Protocol v1</span>
+          <span class="chip-dark"><span data-icon="battery"></span>76%</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="module-grid">
+      <div class="module-card">
+        <div class="icon-tile"><span data-icon="folder"></span></div>
+        <div class="module-title">Files</div>
+      </div>
+      <div class="module-card">
+        <div class="icon-tile"><span data-icon="clipboard"></span></div>
+        <div class="module-title">Clipboard</div>
+      </div>
+      <div class="module-card">
+        <div class="icon-tile"><span data-icon="bell"></span></div>
+        <div class="module-title">Notifications</div>
+      </div>
+      <div class="module-card">
+        <div class="icon-tile"><span data-icon="mirror"></span></div>
+        <div class="module-title">Mirror</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-head" style="margin-bottom:4px">
+        <h2 class="section-title">Recent activity</h2>
+        <span class="tiny muted">Today</span>
+      </div>
+      <div class="activity-row">
+        <div class="activity-ico"><span data-icon="arrowUp"></span></div>
+        <div class="grow"><div class="activity-text">LinkedIT-0.2.2.apk sent to phone</div><div class="activity-time">2 min ago · 2.4 MB</div></div>
+      </div>
+      <div class="activity-row">
+        <div class="activity-ico"><span data-icon="clipboard"></span></div>
+        <div class="grow"><div class="activity-text">Clipboard sent: “Standup notes: ship v0.2.2…”</div><div class="activity-time">12 min ago · PC → Phone</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn btn-primary is-focus"><span data-icon="arrowUp"></span>Send a file</button>
+    <button class="btn btn-secondary" aria-label="More actions"><span data-icon="plus"></span></button>
+  </div>
+</div>
+
+<script src="icons.js"></script>
+</body>
+</html>
