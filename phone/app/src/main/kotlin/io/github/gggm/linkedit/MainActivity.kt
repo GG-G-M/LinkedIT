@@ -34,6 +34,7 @@ class MainActivity : AppCompatActivity() {
 
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
+    private var clipboardBridge: ClipboardBridgeWriter? = null
 
     private var latestRelease: ReleaseInfo? = null
     private var updateFile: File? = null
@@ -68,6 +69,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         bindViews()
         bindDeviceReport()
+        clipboardBridge = ClipboardBridgeWriter(this)
 
         versionText.text = "Version ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})"
 
@@ -86,13 +88,21 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        clipboardBridge?.start()
         if (awaitingInstallPermission && UpdateManager.canInstallPackages(this)) {
             awaitingInstallPermission = false
             setStatus("Install permission granted. Tap the update button again.", StatusKind.INFO)
         }
     }
 
+    override fun onPause() {
+        clipboardBridge?.stop()
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        clipboardBridge?.stop()
+        clipboardBridge = null
         alive = false
         if (UpdateEvents.listener === installListener) UpdateEvents.listener = null
         worker.shutdownNow()
