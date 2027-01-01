@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0</Version>
+    <Version>0.4.0</Version>
     <Product>LinkedIT</Product>
     <Company>LinkedIT</Company>
     <Authors>GG-G-M</Authors>

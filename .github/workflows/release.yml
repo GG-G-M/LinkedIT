@@ -115,13 +115,13 @@ jobs:
           dotnet-version: "10.0.x"
 
       - name: Build solution (builds the modules too)
-        run: dotnet build pc/LinkedIT.sln -c Release --nologo
+        run: dotnet build pc/LinkedIT.sln -c Release --nologo -p:Version=${{ needs.meta.outputs.version }}
 
       - name: Publish Windows build
         shell: pwsh
         run: |
           $version = "${{ needs.meta.outputs.version }}"
-          dotnet publish pc/src/LinkedIT.App/LinkedIT.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish --nologo
+          dotnet publish pc/src/LinkedIT.App/LinkedIT.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -p:Version=$version -o publish --nologo
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Remove-Item -Recurse -Force publish\modules -ErrorAction SilentlyContinue
           Copy-Item -Recurse -Force "pc\src\LinkedIT.App\bin\Release\net10.0-windows\modules" "publish\modules"
