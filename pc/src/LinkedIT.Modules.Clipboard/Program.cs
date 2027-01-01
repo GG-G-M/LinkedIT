@@ -18,6 +18,9 @@ internal static class Program
     private const string RemoteDex = "/data/local/tmp/linkedit-clipboard.dex";
     private const string RemoteText = "/data/local/tmp/linkedit-clipboard.txt";
     private const string HelperClass = "ClipboardBridge";
+    private const string BridgePublicPath = "/sdcard/Download/LinkedIT/clipboard-bridge.b64";
+    private const string BridgeAppPath =
+        "/sdcard/Android/data/io.github.gggm.linkedit/files/clipboard-bridge.b64";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -79,6 +82,7 @@ internal static class Program
                 },
                 "clipboard.set" => await SetAsync(parameters),
                 "clipboard.get" => await GetAsync(parameters),
+                "clipboard.bridge.read" => await ReadBridgeAsync(parameters),
                 _ => throw new InvalidOperationException($"unknown method: {method}")
             };
 
@@ -168,6 +172,58 @@ internal static class Program
         {
             ["ok"] = true,
             ["text"] = text
+        };
+    }
+
+    /// <summary>
+    /// Reads the foreground LinkedIT phone app's clipboard bridge file. The
+    /// phone writes base64 so whitespace survives adb shell output trimming.
+    /// Returns empty text when the app has not written a clip yet.
+    /// </summary>
+    private static async Task<JsonObject> ReadBridgeAsync(JsonObject parameters)
+    {
+        var serial = RequiredString(parameters, "serial");
+        var adb = new AdbClient();
+        var command =
+            $"if [ -f {BridgePublicPath} ]; then cat {BridgePublicPath}; " +
+            $"elif [ -f {BridgeAppPath} ]; then cat {BridgeAppPath}; fi";
+
+        var raw = (await adb.ShellAsync(serial, command)).Trim();
+        if (raw.Length == 0)
+        {
+            return new JsonObject
+            {
+                ["ok"] = true,
+                ["text"] = string.Empty,
+                ["stamp"] = string.Empty
+            };
+        }
+
+        // The phone writes "<epochMillis>:<base64>"; older/plain files may hold just base64.
+        var separator = raw.IndexOf(':');
+        var stamp = string.Empty;
+        var encoded = raw;
+        if (separator > 0 && long.TryParse(raw[..separator], out _))
+        {
+            stamp = raw[..separator];
+            encoded = raw[(separator + 1)..];
+        }
+
+        string text;
+        try
+        {
+            text = Encoding.UTF8.GetString(Convert.FromBase64String(encoded));
+        }
+        catch (FormatException)
+        {
+            throw new InvalidOperationException("clipboard bridge file is not valid base64");
+        }
+
+        return new JsonObject
+        {
+            ["ok"] = true,
+            ["text"] = text,
+            ["stamp"] = stamp
         };
     }
 

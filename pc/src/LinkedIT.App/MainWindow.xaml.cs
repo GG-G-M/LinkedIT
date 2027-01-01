@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -14,6 +15,7 @@ using DragEventArgs = System.Windows.DragEventArgs;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using ListView = System.Windows.Controls.ListView;
 using ListViewItem = System.Windows.Controls.ListViewItem;
+using MenuItem = System.Windows.Controls.MenuItem;
 using MouseEventArgs = System.Windows.Input.MouseEventArgs;
 using Point = System.Windows.Point;
 
@@ -33,6 +35,7 @@ public partial class MainWindow : Window
     private Point _phoneDragOrigin;
     private bool _pcDragArmed;
     private bool _phoneDragArmed;
+    private ClipboardMonitor? _clipboardMonitor;
 
     public MainWindow()
     {
@@ -41,6 +44,37 @@ public partial class MainWindow : Window
     }
 
     private FilesViewModel? FilesVm => (DataContext as MainViewModel)?.Files;
+
+    private ClipboardViewModel? ClipboardVm => (DataContext as MainViewModel)?.Clipboard;
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+
+        _clipboardMonitor = new ClipboardMonitor(this);
+        _clipboardMonitor.ClipboardChanged += OnClipboardChanged;
+
+        if (DataContext is MainViewModel vm &&
+            ClipboardIo.TryGetText(out var current) &&
+            current.Length > 0)
+        {
+            // What was already on the clipboard before LinkedIT started is not a new copy.
+            vm.Clipboard.SeedInitialClipboard(current);
+        }
+    }
+
+    private void OnClipboardChanged()
+    {
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (DataContext is MainViewModel vm &&
+                ClipboardIo.TryGetText(out var text) &&
+                text.Length > 0)
+            {
+                vm.Clipboard.OnPcClipboardChanged(text);
+            }
+        }));
+    }
 
     protected override void OnClosing(CancelEventArgs e)
     {
@@ -54,10 +88,24 @@ public partial class MainWindow : Window
         base.OnClosing(e);
     }
 
+    protected override void OnClosed(EventArgs e)
+    {
+        _clipboardMonitor?.Dispose();
+        _clipboardMonitor = null;
+        (DataContext as IDisposable)?.Dispose();
+        base.OnClosed(e);
+    }
+
     // ---------- PC pane ----------
+
+    private void PcList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        FilesVm?.SetSelection(FilesPane.Pc, PcList.SelectedItems.OfType<FileEntry>().ToList());
+    }
 
     private void PcList_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
+        FilesVm?.SetActivePane(FilesPane.Pc);
         _pcDragArmed = FindItem(PcList, e.OriginalSource as DependencyObject) is not null;
         _pcDragOrigin = e.GetPosition(null);
     }
@@ -85,7 +133,9 @@ public partial class MainWindow : Window
 
         var data = new DataObject();
         data.SetData(PcEntryFormat, entries);
-        data.SetData(DataFormats.FileDrop, entries.Select(entry => entry.Path).ToArray());
+        data.SetData(
+            DataFormats.FileDrop,
+            entries.Where(entry => !entry.IsDrive).Select(entry => entry.Path).ToArray());
 
         try
         {
@@ -95,9 +145,17 @@ public partial class MainWindow : Window
         {
             // The drag was cancelled or the window closed.
         }
+        finally
+        {
+            ClearDropState();
+        }
     }
 
-    private async void PcList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    private void PcList_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e) => _pcDragArmed = false;
+
+    private void PcList_LostMouseCapture(object sender, MouseEventArgs e) => _pcDragArmed = false;
+
+    private void PcList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (FindItem(PcList, e.OriginalSource as DependencyObject) is null ||
             PcList.SelectedItem is not FileEntry entry ||
@@ -106,14 +164,50 @@ public partial class MainWindow : Window
             return;
         }
 
-        e.Handled = true;
-        if (entry.IsDirectory)
+        // Left double-click only: right-click double-click should not open anything.
+        if (e.ChangedButton != MouseButton.Left)
         {
-            files.LoadPc(entry.Path);
+            return;
         }
-        else
+
+        e.Handled = true;
+        files.OpenLocalEntry(entry);
+    }
+
+    private void PcList_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        FilesVm?.SetActivePane(FilesPane.Pc);
+
+        var item = FindItem(PcList, e.OriginalSource as DependencyObject);
+        if (item is null)
         {
-            await files.SendLocalPathsAsync([entry.Path]);
+            PcList.SelectedItems.Clear();
+            return;
+        }
+
+        if (!item.IsSelected)
+        {
+            PcList.SelectedItems.Clear();
+            item.IsSelected = true;
+        }
+
+        item.Focus();
+    }
+
+    private void PcList_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (PcList.ContextMenu is not { } menu)
+        {
+            return;
+        }
+
+        var hasSelection = PcList.SelectedItems.Count > 0;
+        foreach (var item in menu.Items.OfType<MenuItem>())
+        {
+            if (!Equals(item.Header, "Refresh"))
+            {
+                item.IsEnabled = hasSelection;
+            }
         }
     }
 
@@ -133,22 +227,30 @@ public partial class MainWindow : Window
         if (e.Data.GetDataPresent(PhoneEntryFormat))
         {
             e.Effects = DragDropEffects.Copy;
-            SetDropHighlight(PcPane, true);
+            UpdateDropVisuals(FilesPane.Pc);
+            var entries = e.Data.GetData(PhoneEntryFormat) as FileEntry[];
+            ShowGhost($"← PULL TO PC · {GhostLabel(entries)}", e);
         }
         else
         {
             e.Effects = DragDropEffects.None;
-            SetDropHighlight(PcPane, false);
+            SetPaneDropState(PcPane, false);
+            PcDropHint.Visibility = Visibility.Collapsed;
+            HideGhost();
         }
 
         e.Handled = true;
     }
 
-    private void PcPane_DragLeave(object sender, DragEventArgs e) => SetDropHighlight(PcPane, false);
+    private void PcPane_DragLeave(object sender, DragEventArgs e)
+    {
+        SetPaneDropState(PcPane, false);
+        PcDropHint.Visibility = Visibility.Collapsed;
+    }
 
     private async void PcPane_Drop(object sender, DragEventArgs e)
     {
-        SetDropHighlight(PcPane, false);
+        ClearDropState();
 
         if (e.Data.GetData(PhoneEntryFormat) is FileEntry[] entries &&
             entries.Length > 0 &&
@@ -161,8 +263,14 @@ public partial class MainWindow : Window
 
     // ---------- Phone pane ----------
 
+    private void PhoneList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        FilesVm?.SetSelection(FilesPane.Phone, PhoneList.SelectedItems.OfType<FileEntry>().ToList());
+    }
+
     private void PhoneList_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
+        FilesVm?.SetActivePane(FilesPane.Phone);
         _phoneDragArmed = FindItem(PhoneList, e.OriginalSource as DependencyObject) is not null;
         _phoneDragOrigin = e.GetPosition(null);
     }
@@ -199,7 +307,15 @@ public partial class MainWindow : Window
         {
             // The drag was cancelled or the window closed.
         }
+        finally
+        {
+            ClearDropState();
+        }
     }
+
+    private void PhoneList_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e) => _phoneDragArmed = false;
+
+    private void PhoneList_LostMouseCapture(object sender, MouseEventArgs e) => _phoneDragArmed = false;
 
     private async void PhoneList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
@@ -210,18 +326,53 @@ public partial class MainWindow : Window
             return;
         }
 
-        e.Handled = true;
-        if (entry.IsDirectory)
+        if (e.ChangedButton != MouseButton.Left)
         {
-            await files.LoadPhoneAsync(entry.Path);
+            return;
         }
-        else
+
+        e.Handled = true;
+        await files.OpenPhoneEntryAsync(entry);
+    }
+
+    private void PhoneList_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        FilesVm?.SetActivePane(FilesPane.Phone);
+
+        var item = FindItem(PhoneList, e.OriginalSource as DependencyObject);
+        if (item is null)
         {
-            await files.PullEntriesAsync([entry]);
+            PhoneList.SelectedItems.Clear();
+            return;
+        }
+
+        if (!item.IsSelected)
+        {
+            PhoneList.SelectedItems.Clear();
+            item.IsSelected = true;
+        }
+
+        item.Focus();
+    }
+
+    private void PhoneList_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (PhoneList.ContextMenu is not { } menu)
+        {
+            return;
+        }
+
+        var hasSelection = PhoneList.SelectedItems.Count > 0;
+        foreach (var item in menu.Items.OfType<MenuItem>())
+        {
+            if (!Equals(item.Header, "Refresh"))
+            {
+                item.IsEnabled = hasSelection;
+            }
         }
     }
 
-    private async void PhonePathBox_KeyDown(object sender, KeyEventArgs e)
+    private void PhonePathBox_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter || FilesVm is not { } files)
         {
@@ -229,7 +380,7 @@ public partial class MainWindow : Window
         }
 
         e.Handled = true;
-        await files.LoadPhoneAsync(files.PhonePathInput);
+        _ = files.LoadPhoneAsync(files.PhonePathInput);
     }
 
     private void PhonePane_DragOver(object sender, DragEventArgs e)
@@ -237,22 +388,33 @@ public partial class MainWindow : Window
         if (e.Data.GetDataPresent(PcEntryFormat) || e.Data.GetDataPresent(DataFormats.FileDrop))
         {
             e.Effects = DragDropEffects.Copy;
-            SetDropHighlight(PhonePane, true);
+            UpdateDropVisuals(FilesPane.Phone);
+
+            var label = e.Data.GetDataPresent(PcEntryFormat)
+                ? GhostLabel(e.Data.GetData(PcEntryFormat) as FileEntry[])
+                : GhostLabel(e.Data.GetData(DataFormats.FileDrop) as string[]);
+            ShowGhost($"SEND TO PHONE → · {label}", e);
         }
         else
         {
             e.Effects = DragDropEffects.None;
-            SetDropHighlight(PhonePane, false);
+            SetPaneDropState(PhonePane, false);
+            PhoneDropHint.Visibility = Visibility.Collapsed;
+            HideGhost();
         }
 
         e.Handled = true;
     }
 
-    private void PhonePane_DragLeave(object sender, DragEventArgs e) => SetDropHighlight(PhonePane, false);
+    private void PhonePane_DragLeave(object sender, DragEventArgs e)
+    {
+        SetPaneDropState(PhonePane, false);
+        PhoneDropHint.Visibility = Visibility.Collapsed;
+    }
 
     private async void PhonePane_Drop(object sender, DragEventArgs e)
     {
-        SetDropHighlight(PhonePane, false);
+        ClearDropState();
 
         var paths = new List<string>();
         if (e.Data.GetData(PcEntryFormat) is FileEntry[] pcEntries)
@@ -271,7 +433,43 @@ public partial class MainWindow : Window
         }
     }
 
+    // ---------- Root drag overlay ----------
+
+    private void Root_PreviewDragOver(object sender, DragEventArgs e)
+    {
+        if (DragGhost.Visibility == Visibility.Visible)
+        {
+            PositionGhost(e.GetPosition(RootGrid));
+        }
+    }
+
+    private void Root_DragOver(object sender, DragEventArgs e)
+    {
+        // Reached only when the cursor is over a gap, not over a pane.
+        if (e.Handled)
+        {
+            return;
+        }
+
+        e.Effects = DragDropEffects.None;
+        SetPaneDropState(PcPane, false);
+        SetPaneDropState(PhonePane, false);
+        PcDropHint.Visibility = Visibility.Collapsed;
+        PhoneDropHint.Visibility = Visibility.Collapsed;
+        e.Handled = true;
+    }
+
     // ---------- Actions ----------
+
+    private void PcMenuOpen_Click(object sender, RoutedEventArgs e)
+    {
+        if (FilesVm is not { } files || PcList.SelectedItem is not FileEntry entry)
+        {
+            return;
+        }
+
+        files.OpenLocalEntry(entry);
+    }
 
     private async void SendSelected_Click(object sender, RoutedEventArgs e)
     {
@@ -282,6 +480,22 @@ public partial class MainWindow : Window
 
         var paths = PcList.SelectedItems.OfType<FileEntry>().Select(entry => entry.Path).ToList();
         await files.SendLocalPathsAsync(paths);
+    }
+
+    private void PcMenuCopyPath_Click(object sender, RoutedEventArgs e) => CopyPaths(
+        PcList.SelectedItems.OfType<FileEntry>().Select(entry => entry.Path).ToList());
+
+    private void PcMenuRefresh_Click(object sender, RoutedEventArgs e) =>
+        FilesVm?.PcRefreshCommand.Execute(null);
+
+    private async void PhoneMenuOpen_Click(object sender, RoutedEventArgs e)
+    {
+        if (FilesVm is not { } files || PhoneList.SelectedItem is not FileEntry entry)
+        {
+            return;
+        }
+
+        await files.OpenPhoneEntryAsync(entry);
     }
 
     private async void PullSelected_Click(object sender, RoutedEventArgs e)
@@ -295,10 +509,118 @@ public partial class MainWindow : Window
         await files.PullEntriesAsync(entries);
     }
 
-    private static void SetDropHighlight(Border pane, bool active)
+    private void PhoneMenuCopyPath_Click(object sender, RoutedEventArgs e) => CopyPaths(
+        PhoneList.SelectedItems.OfType<FileEntry>().Select(entry => entry.Path).ToList());
+
+    private void PhoneMenuRefresh_Click(object sender, RoutedEventArgs e) =>
+        FilesVm?.PhoneRefreshCommand.Execute(null);
+
+    private void CopyPaths(IReadOnlyList<string> paths)
     {
-        pane.BorderBrush = active ? DropActiveBorder : DropIdleBorder;
-        pane.Background = active ? DropActiveBackground : DropIdleBackground;
+        if (FilesVm is not { } files)
+        {
+            return;
+        }
+
+        if (paths.Count == 0)
+        {
+            files.ReportStatus("Select an item first.");
+            return;
+        }
+
+        var text = string.Join(Environment.NewLine, paths);
+        files.ReportStatus(ClipboardIo.TrySetText(text)
+            ? $"Copied {paths.Count} path{(paths.Count == 1 ? string.Empty : "s")} to the PC clipboard"
+            : "Couldn't copy the path — the PC clipboard is busy. Try again.");
+    }
+
+    // ---------- Drag visuals ----------
+
+    private void ShowGhost(string text, DragEventArgs e)
+    {
+        if (DragGhost.Visibility != Visibility.Visible)
+        {
+            DragGhost.Visibility = Visibility.Visible;
+        }
+
+        if (!string.Equals(DragGhostText.Text, text, StringComparison.Ordinal))
+        {
+            DragGhostText.Text = text;
+        }
+
+        PositionGhost(e.GetPosition(RootGrid));
+    }
+
+    private void PositionGhost(Point position)
+    {
+        Canvas.SetLeft(DragGhost, position.X + 14);
+        Canvas.SetTop(DragGhost, position.Y + 10);
+    }
+
+    private void HideGhost()
+    {
+        DragGhost.Visibility = Visibility.Collapsed;
+    }
+
+    private void UpdateDropVisuals(FilesPane target)
+    {
+        var pcActive = target == FilesPane.Pc;
+        var phoneActive = target == FilesPane.Phone;
+        SetPaneDropState(PcPane, pcActive);
+        SetPaneDropState(PhonePane, phoneActive);
+        PcDropHint.Visibility = pcActive ? Visibility.Visible : Visibility.Collapsed;
+        PhoneDropHint.Visibility = phoneActive ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void ClearDropState()
+    {
+        SetPaneDropState(PcPane, false);
+        SetPaneDropState(PhonePane, false);
+        PcDropHint.Visibility = Visibility.Collapsed;
+        PhoneDropHint.Visibility = Visibility.Collapsed;
+        HideGhost();
+    }
+
+    private static void SetPaneDropState(Border pane, bool active)
+    {
+        if (active)
+        {
+            pane.BorderBrush = DropActiveBorder;
+            pane.Background = DropActiveBackground;
+        }
+        else
+        {
+            // Clearing the local value lets the theme's dynamic brushes apply again.
+            pane.ClearValue(Border.BorderBrushProperty);
+            pane.ClearValue(Border.BackgroundProperty);
+        }
+    }
+
+    private static string GhostLabel(FileEntry[]? entries)
+    {
+        if (entries is not { Length: > 0 })
+        {
+            return "item";
+        }
+
+        return entries.Length == 1 ? entries[0].Name : $"{entries.Length} items";
+    }
+
+    private static string GhostLabel(string[]? paths)
+    {
+        if (paths is not { Length: > 0 })
+        {
+            return "file";
+        }
+
+        if (paths.Length > 1)
+        {
+            return $"{paths.Length} items";
+        }
+
+        var path = paths[0].TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var name = Path.GetFileName(path);
+        return string.IsNullOrEmpty(name) ? path : name;
     }
 
     private static ListViewItem? FindItem(ListView list, DependencyObject? source)
