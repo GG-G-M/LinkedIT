@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Masthead -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_masthead"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
+
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Back"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_back"
+            app:tint="@color/ink" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:fontFamily="@font/inter_black"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.03"
+            android:text="PAIRING"
+            android:textColor="@color/ink"
+            android:textSize="21sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:fontFamily="@font/inter_black"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.03"
+            android:shadowColor="@color/ink"
+            android:shadowDx="1.5"
+            android:shadowDy="1.5"
+            android:shadowRadius="0.5"
+            android:text="&amp; TRUST"
+            android:textColor="@color/cyan"
+            android:textSize="21sp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_stamp"
+            android:fontFamily="@font/plex_mono_semibold"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.06"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:rotation="-2"
+            android:text="PROTOCOL v2"
+            android:textColor="@color/ink"
+            android:textSize="9sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_regular"
+                android:lineSpacingExtra="2dp"
+                android:text="Pair this phone with your PC. No account, no server: one QR code, the same 6 digits on both screens, then encrypted sessions over your Wi-Fi."
+                android:textColor="@color/ink_soft"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/pairStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_status_info"
+                android:fontFamily="@font/inter_semibold"
+                android:lineSpacingExtra="1.5dp"
+                android:padding="10dp"
+                android:text="Ready."
+                android:textColor="@color/ink"
+                android:textSize="12.5sp" />
+
+            <!-- 01 · Add a PC -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_shadow"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_ink_bar"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.08"
+                        android:text="01 · ADD A PC"
+                        android:textColor="@color/paper"
+                        android:textSize="10.5sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="SAME WI-FI"
+                        android:textColor="@color/cyan"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/BrutalLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="QR CODE OR PAIRING LINK" />
+
+                    <EditText
+                        android:id="@+id/linkInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_input"
+                        android:fontFamily="@font/plex_mono_regular"
+                        android:gravity="top|start"
+                        android:hint="linkedit://pair?v=2&amp;h=…&amp;p=…&amp;t=…&amp;k=…"
+                        android:importantForAutofill="no"
+                        android:includeFontPadding="false"
+                        android:inputType="textMultiLine|textNoSuggestions"
+                        android:lineSpacingExtra="2dp"
+                        android:maxLines="4"
+                        android:minHeight="64dp"
+                        android:padding="10dp"
+                        android:textColor="@color/ink"
+                        android:textColorHint="@color/ink_soft"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/scanButton"
+                            style="@style/BrutalButtonGhost"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_weight="1"
+                            android:text="SCAN QR"
+                            app:backgroundTint="@null" />
+
+                        <Button
+                            android:id="@+id/pairButton"
+                            style="@style/BrutalButtonPrimary"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1.4"
+                            android:text="PAIR WITH CODE"
+                            app:backgroundTint="@null" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/plex_mono_regular"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Open PAIRING &amp; TRUST in the PC app, pick the address this phone can reach, create a code and scan it here. The code works once and expires in two minutes."
+                        android:textColor="@color/ink_soft"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 02 · Confirm the code -->
+            <LinearLayout
+                android:id="@+id/confirmCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_shadow"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_ink_bar"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.08"
+                        android:text="02 · CONFIRM THE CODE"
+                        android:textColor="@color/paper"
+                        android:textSize="10.5sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="BOTH SCREENS"
+                        android:textColor="@color/cyan"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/waitingPcName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/inter_extrabold"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/ink"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/waitingPcMeta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/plex_mono_regular"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/ink_soft"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/codeText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_cyan_block"
+                        android:fontFamily="@font/inter_black"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.08"
+                        android:paddingStart="14dp"
+                        android:paddingTop="16dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="16dp"
+                        android:text="000 000"
+                        android:textColor="@color/ink"
+                        android:textSize="42sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/inter_regular"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Both screens must show these exact digits. Approve only if your phone shows the same code as the PC."
+                        android:textColor="@color/ink_soft"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/waitingStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/plex_mono_medium"
+                        android:includeFontPadding="false"
+                        android:lineSpacingExtra="2dp"
+                        android:text="WAITING FOR YOUR CONFIRMATION"
+                        android:textColor="@color/ink_soft"
+                        android:textSize="10.5sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/confirmButton"
+                            style="@style/BrutalButtonPrimary"
+                            android:layout_width="0dp"
+                            android:layout_height="50dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_weight="1"
+                            android:text="DIGITS MATCH — CONFIRM"
+                            android:textSize="11.5sp"
+                            app:backgroundTint="@null" />
+
+                        <Button
+                            android:id="@+id/cancelButton"
+                            style="@style/BrutalButtonGhost"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:text="CANCEL"
+                            app:backgroundTint="@null" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 03 · Paired PCs -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_shadow"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_ink_bar"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.08"
+                        android:text="03 · PAIRED PCS"
+                        android:textColor="@color/paper"
+                        android:textSize="10.5sp" />
+
+                    <TextView
+                        android:id="@+id/pcCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="0 PAIRED"
+                        android:textColor="@color/cyan"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:id="@+id/emptyPcs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_tile_muted"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_extrabold"
+                            android:includeFontPadding="false"
+                            android:text="No paired PCs yet."
+                            android:textColor="@color/ink"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/inter_regular"
+                            android:lineSpacingExtra="1.5dp"
+                            android:text="When the PC approves the 6 digits, it appears here with the permissions the PC granted."
+                            android:textColor="@color/ink_soft"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/pcList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/plex_mono_regular"
+                        android:lineSpacingExtra="2dp"
+                        android:text="TEST SESSION signs a fresh handshake and exchanges an encrypted ping. Removing a PC here forgets it on this phone; use UNPAIR on the PC to revoke this phone's access."
+                        android:textColor="@color/ink_soft"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 04 · This phone -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_shadow"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_ink_bar"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.08"
+                        android:text="04 · THIS PHONE"
+                        android:textColor="@color/paper"
+                        android:textSize="10.5sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="KEYSTORE"
+                        android:textColor="@color/cyan"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/phoneName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_extrabold"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/ink"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/phoneDeviceId"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/plex_mono_medium"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/ink_soft"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/phoneFingerprint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/plex_mono_regular"
+                        android:includeFontPadding="false"
+                        android:lineSpacingExtra="1.5dp"
+                        android:textColor="@color/ink_soft"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/plex_mono_regular"
+                        android:lineSpacingExtra="2dp"
+                        android:text="The private key stays in Android Keystore and never leaves this phone. Pairing keys are P-256; sessions use a one-time ECDH key and AES-256-GCM."
+                        android:textColor="@color/ink_soft"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

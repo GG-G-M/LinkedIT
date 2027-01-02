@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/bg_tile_muted"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/pcName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@font/inter_extrabold"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:textColor="@color/ink"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/pcMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/plex_mono_regular"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="1.5dp"
+        android:textColor="@color/ink_soft"
+        android:textSize="9.5sp" />
+
+    <TextView
+        android:id="@+id/pcFingerprint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/plex_mono_regular"
+        android:includeFontPadding="false"
+        android:textColor="@color/ink_soft"
+        android:textSize="9.5sp" />
+
+    <TextView
+        android:id="@+id/pcPermissions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/plex_mono_medium"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.04"
+        android:textColor="@color/ink"
+        android:textSize="9.5sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/testSessionButton"
+            style="@style/BrutalButtonGhost"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:minHeight="46dp"
+            android:text="TEST SESSION"
+            android:textSize="11.5sp"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/unpairButton"
+            style="@style/BrutalButtonGhost"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:minHeight="46dp"
+            android:text="REMOVE"
+            android:textColor="@color/danger"
+            android:textSize="11.5sp"
+            app:backgroundTint="@null" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/sessionStatusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:accessibilityLiveRegion="polite"
+        android:fontFamily="@font/plex_mono_medium"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="2dp"
+        android:textColor="@color/ink_soft"
+        android:textSize="10sp"
+        android:visibility="gone" />
+</LinearLayout>

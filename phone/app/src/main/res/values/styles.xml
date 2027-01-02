@@ -51,4 +51,25 @@
         <item name="android:maxLines">2</item>
         <item name="android:ellipsize">end</item>
     </style>
+    <!-- Buttons: 2.5dp ink border, hard offset shadow, zero radius. -->
+    <style name="BrutalButton">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="BrutalButtonPrimary" parent="BrutalButton">
+        <item name="android:background">@drawable/selector_btn_primary</item>
+        <item name="android:textColor">@color/paper</item>
+    </style>
+    <style name="BrutalButtonGhost" parent="BrutalButton">
+        <item name="android:background">@drawable/selector_btn_ghost</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
 </resources>

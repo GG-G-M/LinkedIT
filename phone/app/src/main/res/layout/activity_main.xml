@@ -309,6 +309,86 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Trusted pairing entry -->
+            <LinearLayout
+                android:id="@+id/openPairingCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_shadow"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_ink_bar"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.08"
+                        android:text="TRUSTED PAIRING"
+                        android:textColor="@color/paper"
+                        android:textSize="10.5sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plex_mono_semibold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="PROTOCOL v2"
+                        android:textColor="@color/cyan"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_extrabold"
+                        android:includeFontPadding="false"
+                        android:text="PAIR THIS PHONE WITH YOUR PC"
+                        android:textColor="@color/ink"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/inter_regular"
+                        android:lineSpacingExtra="1.5dp"
+                        android:text="Scan the QR code from the PC, compare the 6 digits on both screens, then run an encrypted session over your Wi-Fi. No account, no server."
+                        android:textColor="@color/ink_soft"
+                        android:textSize="11.5sp" />
+
+                    <Button
+                        android:id="@+id/openPairingButton"
+                        style="@style/BrutalButtonPrimary"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="10dp"
+                        android:text="PAIRING &amp; TRUST"
+                        app:backgroundTint="@null" />
+                </LinearLayout>
+            </LinearLayout>
+
             <!-- Index of tools -->
             <LinearLayout
                 android:layout_width="match_parent"

@@ -1,5 +1,6 @@
 package io.github.gggm.linkedit
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -78,6 +79,11 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.tileUpdate).setOnClickListener {
             scroll.post { scroll.smoothScrollTo(0, updateCard.top) }
         }
+        val openPairing = View.OnClickListener {
+            startActivity(Intent(this, PairingActivity::class.java))
+        }
+        findViewById<View>(R.id.openPairingCard).setOnClickListener(openPairing)
+        findViewById<View>(R.id.openPairingButton).setOnClickListener(openPairing)
 
         UpdateEvents.listener = installListener
         alive = true
