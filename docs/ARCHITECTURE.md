@@ -38,11 +38,22 @@ language freedom, and uninstall = delete a folder.
 ## Versions
 
 ```json
-{ "appVersion": "1.4.0", "protocolVersion": 1 }
+{ "appVersion": "0.5.0", "protocolVersion": 2 }
 ```
 
 The protocol is versioned separately from the app. A mismatch fails loudly with
 a readable message instead of hanging.
+
+## Trust layer (protocol v2)
+
+There is no account and no LinkedIT server. Each PC and phone owns a P-256
+identity key (DPAPI-protected on Windows, Android Keystore on the phone). A
+one-time QR link (two-minute token) plus a 6-digit code derived from both
+public keys pairs a phone; the PC stores the phone with per-device `files` and
+`clipboard` permissions, and the phone stores the PC's key, host and port.
+Sessions verify the phone's signature against the stored key, do a one-time
+P-256 ECDH exchange and carry AES-256-GCM frames. The full wire contract is in
+[`protocol/README.md`](../protocol/README.md).
 
 ## Modules in Phase 1
 

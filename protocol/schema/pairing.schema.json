@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkedit.dev/schema/pairing.schema.json",
+  "title": "LinkedIT Protocol v2 Pairing Message",
+  "description": "One newline-delimited JSON message on TCP port 47321 during pairing. The link format is linkedit://pair?v=2&h=<host>&p=<port>&t=<32 hex token>&k=<base64url SPKI>&n=<PC name>.",
+  "oneOf": [
+    { "$ref": "#/$defs/pairHello" },
+    { "$ref": "#/$defs/pairWaiting" },
+    { "$ref": "#/$defs/pairConfirm" },
+    { "$ref": "#/$defs/pairAccepted" },
+    { "$ref": "#/$defs/pairRejected" },
+    { "$ref": "#/$defs/pairCancel" }
+  ],
+  "$defs": {
+    "base64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    },
+    "hex32": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[0-9]{6}$",
+      "description": "Six confirmation digits derived from the token and both public-key fingerprints."
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["files", "clipboard"] }
+    },
+    "pairHello": {
+      "type": "object",
+      "required": [
+        "type",
+        "protocolVersion",
+        "appVersion",
+        "token",
+        "deviceId",
+        "name",
+        "model",
+        "platform",
+        "publicKey"
+      ],
+      "properties": {
+        "type": { "const": "pair.hello" },
+        "protocolVersion": { "const": 2 },
+        "appVersion": { "type": "string" },
+        "token": { "$ref": "#/$defs/hex32" },
+        "deviceId": {
+          "type": "string",
+          "pattern": "^phone-[0-9a-f]{16}$"
+        },
+        "name": { "type": "string", "maxLength": 64 },
+        "model": { "type": "string" },
+        "platform": { "type": "string" },
+        "publicKey": {
+          "description": "Phone P-256 identity key, X.509 SPKI, Base64.",
+          "$ref": "#/$defs/base64"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pairWaiting": {
+      "type": "object",
+      "required": [
+        "type",
+        "protocolVersion",
+        "pcName",
+        "pcDeviceId",
+        "pcPublicKey",
+        "code",
+        "expiresAt"
+      ],
+      "properties": {
+        "type": { "const": "pair.waiting" },
+        "protocolVersion": { "const": 2 },
+        "pcName": { "type": "string" },
+        "pcDeviceId": {
+          "type": "string",
+          "pattern": "^pc-[0-9a-f]{16}$"
+        },
+        "pcPublicKey": { "$ref": "#/$defs/base64" },
+        "code": { "$ref": "#/$defs/code" },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 instant when the one-time token expires (two minutes after creation)."
+        }
+      },
+      "additionalProperties": true
+    },
+    "pairConfirm": {
+      "type": "object",
+      "required": ["type", "token", "code", "signature"],
+      "properties": {
+        "type": { "const": "pair.confirm" },
+        "token": { "$ref": "#/$defs/hex32" },
+        "code": { "$ref": "#/$defs/code" },
+        "signature": {
+          "description": "Phone SHA256withECDSA DER signature (Base64) over pair-confirm-v2|<token>|<code>|<pcFingerprint>|<phoneFingerprint>.",
+          "$ref": "#/$defs/base64"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pairAccepted": {
+      "type": "object",
+      "required": [
+        "type",
+        "protocolVersion",
+        "pcName",
+        "pcDeviceId",
+        "pcPublicKey",
+        "code",
+        "grantedPermissions",
+        "signature"
+      ],
+      "properties": {
+        "type": { "const": "pair.accepted" },
+        "protocolVersion": { "const": 2 },
+        "pcName": { "type": "string" },
+        "pcDeviceId": {
+          "type": "string",
+          "pattern": "^pc-[0-9a-f]{16}$"
+        },
+        "pcPublicKey": { "$ref": "#/$defs/base64" },
+        "code": { "$ref": "#/$defs/code" },
+        "grantedPermissions": { "$ref": "#/$defs/permissions" },
+        "signature": {
+          "description": "PC SHA256withECDSA DER signature (Base64) over pair-accept-v2|<token>|<code>|<pcFingerprint>|<phoneFingerprint>.",
+          "$ref": "#/$defs/base64"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pairRejected": {
+      "type": "object",
+      "required": ["type", "reason"],
+      "properties": {
+        "type": { "const": "pair.rejected" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "pairCancel": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "pair.cancel" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

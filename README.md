@@ -15,8 +15,8 @@ injection, no Xiaomi PC Manager.
 | | |
 |---|---|
 | **Platforms** | Windows (C# / .NET 10) · Android (Kotlin) |
-| **Status** | Early development — foundation only |
-| **Protocol** | `protocolVersion` 1 |
+| **Status** | v0.5.0 — trusted pairing, verified on emulator |
+| **Protocol** | `protocolVersion` 2 (see [`protocol/README.md`](protocol/README.md)) |
 
 ## Repository layout
 

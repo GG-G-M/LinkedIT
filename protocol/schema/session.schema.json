@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkedit.dev/schema/session.schema.json",
+  "title": "LinkedIT Protocol v2 Session Message",
+  "description": "One newline-delimited JSON message on TCP port 47321 during an authenticated session. A session is accepted only for a device id already in the PC trust store whose signature verifies against its saved P-256 public key.",
+  "oneOf": [
+    { "$ref": "#/$defs/sessionHello" },
+    { "$ref": "#/$defs/sessionAccepted" },
+    { "$ref": "#/$defs/sessionDenied" },
+    { "$ref": "#/$defs/sessionEnc" },
+    { "$ref": "#/$defs/sessionGoodbye" }
+  ],
+  "$defs": {
+    "base64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["files", "clipboard"] }
+    },
+    "sessionHello": {
+      "type": "object",
+      "required": [
+        "type",
+        "protocolVersion",
+        "appVersion",
+        "deviceId",
+        "nonce",
+        "ephPublicKey",
+        "signature"
+      ],
+      "properties": {
+        "type": { "const": "session.hello" },
+        "protocolVersion": { "const": 2 },
+        "appVersion": { "type": "string" },
+        "deviceId": {
+          "type": "string",
+          "pattern": "^phone-[0-9a-f]{16}$"
+        },
+        "nonce": {
+          "description": "Base64 of 16 random bytes.",
+          "$ref": "#/$defs/base64"
+        },
+        "ephPublicKey": {
+          "description": "One-time P-256 ECDH public key, X.509 SPKI, Base64.",
+          "$ref": "#/$defs/base64"
+        },
+        "signature": {
+          "description": "SHA256withECDSA DER signature (Base64) over session-hello-v2|<deviceId>|<nonce>|<ephPublicKey>|<protocolVersion>|<appVersion>.",
+          "$ref": "#/$defs/base64"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sessionAccepted": {
+      "type": "object",
+      "required": [
+        "type",
+        "protocolVersion",
+        "deviceId",
+        "pcName",
+        "pcNonce",
+        "ephPublicKey",
+        "grantedPermissions",
+        "signature"
+      ],
+      "properties": {
+        "type": { "const": "session.accepted" },
+        "protocolVersion": { "const": 2 },
+        "deviceId": {
+          "type": "string",
+          "pattern": "^phone-[0-9a-f]{16}$"
+        },
+        "pcName": { "type": "string" },
+        "pcNonce": {
+          "description": "Base64 of 16 random bytes.",
+          "$ref": "#/$defs/base64"
+        },
+        "ephPublicKey": {
+          "description": "PC one-time P-256 ECDH public key, X.509 SPKI, Base64.",
+          "$ref": "#/$defs/base64"
+        },
+        "grantedPermissions": { "$ref": "#/$defs/permissions" },
+        "signature": {
+          "description": "SHA256withECDSA DER signature (Base64) over session-accept-v2|<deviceId>|<phoneNonce>|<pcNonce>|<phoneEph>|<pcEph>|<protocolVersion>|<granted sorted comma list>.",
+          "$ref": "#/$defs/base64"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sessionDenied": {
+      "type": "object",
+      "required": ["type", "reason"],
+      "properties": {
+        "type": { "const": "session.denied" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "sessionEnc": {
+      "type": "object",
+      "required": ["type", "iv", "data"],
+      "properties": {
+        "type": { "const": "session.enc" },
+        "iv": {
+          "description": "Base64 of the 12-byte AES-GCM nonce.",
+          "$ref": "#/$defs/base64"
+        },
+        "data": {
+          "description": "Base64 of ciphertext || 16-byte GCM tag. AAD is SHA-256(session-v2|<deviceId>|<phoneNonce>|<pcNonce>|<phoneEph>|<pcEph>|<protocolVersion>|<granted>). Key is HMAC-SHA256(sharedSecret, SHA-256(sessionTranscript)). Plaintext is a JSON object, e.g. {\"type\":\"ping\",\"seq\":1} or {\"type\":\"pong\",\"seq\":1}.",
+          "$ref": "#/$defs/base64"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sessionGoodbye": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "session.goodbye" }
+      },
+      "additionalProperties": true
+    }
+  }
+}
