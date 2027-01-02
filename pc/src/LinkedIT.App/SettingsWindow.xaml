@@ -1,0 +1,623 @@
+<Window x:Class="LinkedIT.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LinkedIT · Pairing &amp; Trusted Devices"
+        Icon="pack://application:,,,/Assets/linkedit.ico"
+        Width="1020"
+        Height="860"
+        MinWidth="860"
+        MinHeight="640"
+        Background="{DynamicResource PaperBrush}"
+        Foreground="{DynamicResource InkBrush}"
+        FontFamily="{DynamicResource InterFont}"
+        WindowStartupLocation="CenterOwner"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+        <Style x:Key="PanelHeader" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource InterBlackFont}" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="MicroLabel" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource MonoMediumFont}" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Foreground" Value="{DynamicResource InkSoftBrush}" />
+        </Style>
+
+        <Style x:Key="StepBadge" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource InkBrush}" />
+            <Setter Property="Padding" Value="6,2,6,2" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Masthead -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource PaperBrush}"
+                BorderBrush="{DynamicResource InkBrush}"
+                BorderThickness="0,0,0,3"
+                Padding="26,14,26,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Viewbox Grid.Column="0" Width="40" Height="40" VerticalAlignment="Center">
+                    <Canvas Width="1024" Height="1024">
+                        <Rectangle Canvas.Left="132" Canvas.Top="132" Width="760" Height="760" RadiusX="176" RadiusY="176" Fill="{DynamicResource InkBrush}" />
+                        <Rectangle Canvas.Left="212" Canvas.Top="352" Width="76" Height="320" RadiusX="38" RadiusY="38" Fill="{DynamicResource CyanBrush}" />
+                        <Rectangle Canvas.Left="212" Canvas.Top="596" Width="190" Height="76" RadiusX="38" RadiusY="38" Fill="{DynamicResource CyanBrush}" />
+                        <Rectangle Canvas.Left="454" Canvas.Top="352" Width="76" Height="320" RadiusX="38" RadiusY="38" Fill="#F8FAFC" />
+                        <Rectangle Canvas.Left="582" Canvas.Top="352" Width="230" Height="76" RadiusX="38" RadiusY="38" Fill="#F8FAFC" />
+                        <Rectangle Canvas.Left="659" Canvas.Top="352" Width="76" Height="320" RadiusX="38" RadiusY="38" Fill="#F8FAFC" />
+                    </Canvas>
+                </Viewbox>
+
+                <StackPanel Grid.Column="1" Margin="12,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="PAIRING &amp; TRUST" FontFamily="{DynamicResource InterBlackFont}" FontSize="25" />
+                    <TextBlock Text="One-time QR code, the same 6 digits on both screens, and encrypted sessions. No account, no cloud."
+                               FontSize="12"
+                               Foreground="{DynamicResource InkSoftBrush}"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="0,1,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Border Background="{DynamicResource CyanBrush}"
+                            BorderBrush="{DynamicResource InkBrush}"
+                            BorderThickness="2"
+                            Padding="9,4"
+                            HorizontalAlignment="Right"
+                            Effect="{StaticResource HardShadowInkSmall}">
+                        <TextBlock Text="{Binding ListenerLine}"
+                                   FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                   FontSize="10"
+                                   Foreground="{DynamicResource InkBrush}" />
+                    </Border>
+                    <TextBlock Text="{Binding PcName}"
+                               FontFamily="{DynamicResource MonoFont}"
+                               FontSize="10"
+                               Foreground="{DynamicResource InkSoftBrush}"
+                               HorizontalAlignment="Right"
+                               Margin="0,5,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="26,18,26,18">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.08*" />
+                    <ColumnDefinition Width="0.92*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left: add a phone + confirm -->
+                <StackPanel Grid.Column="0" Margin="0,0,24,0">
+
+                    <!-- 01 · Add a phone -->
+                    <Border Style="{StaticResource Card}" Padding="18" Margin="0,0,8,18">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource StepBadge}">
+                                        <TextBlock Text="01" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="10" Foreground="{DynamicResource PaperBrush}" />
+                                    </Border>
+                                    <TextBlock Text="ADD A PHONE" Style="{StaticResource PanelHeader}" />
+                                </StackPanel>
+                                <TextBlock Text="SAME WI-FI" Style="{StaticResource MicroLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <!-- No active code -->
+                            <StackPanel Visibility="{Binding HasNoOffer, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                                <TextBlock Text="Choose the address your phone can reach, create a code, then scan the QR with LinkedIT on the phone. The code works once and expires in two minutes."
+                                           FontSize="12.5"
+                                           Foreground="{DynamicResource InkSoftBrush}"
+                                           TextWrapping="Wrap"
+                                           LineHeight="17" />
+
+                                <TextBlock Text="ADDRESS IN THE QR" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" FontSize="10.5" />
+                                <ComboBox ItemsSource="{Binding Hosts}"
+                                          SelectedItem="{Binding SelectedHost, Mode=TwoWay}"
+                                          Style="{StaticResource BrutalComboBox}"
+                                          Height="40"
+                                          AutomationProperties.Name="Pairing address">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Label}"
+                                                           FontFamily="{DynamicResource InterSemiBoldFont}"
+                                                           FontSize="12"
+                                                           Foreground="{DynamicResource InkBrush}"
+                                                           VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding Host}"
+                                                           FontFamily="{DynamicResource MonoFont}"
+                                                           FontSize="11"
+                                                           Foreground="{DynamicResource InkSoftBrush}"
+                                                           Margin="10,0,0,0"
+                                                           VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <Button Content="CREATE PAIRING CODE"
+                                        Command="{Binding CreateCodeCommand}"
+                                        Style="{StaticResource PrimaryButton}"
+                                        HorizontalAlignment="Left"
+                                        Padding="18,10"
+                                        Margin="0,14,0,0" />
+
+                                <TextBlock Text="{Binding OfferStatusMessage}"
+                                           FontFamily="{DynamicResource MonoFont}"
+                                           FontSize="10.5"
+                                           Foreground="{DynamicResource InkSoftBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,7,0,0" />
+                            </StackPanel>
+
+                            <!-- Active code -->
+                            <StackPanel Visibility="{Binding HasOffer, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0"
+                                            Width="204"
+                                            Height="204"
+                                            Background="{DynamicResource CardBrush}"
+                                            BorderBrush="{DynamicResource InkBrush}"
+                                            BorderThickness="2.5"
+                                            Padding="8"
+                                            Effect="{StaticResource HardShadowInkSmall}">
+                                        <Image Source="{Binding QrImage}"
+                                               Stretch="Uniform"
+                                               RenderOptions.BitmapScalingMode="NearestNeighbor"
+                                               AutomationProperties.Name="Pairing QR code" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Margin="18,0,0,0">
+                                        <TextBlock Text="SCAN WITH THE PHONE APP" Style="{StaticResource MicroLabel}" />
+                                        <TextBlock Text="Or copy the link and paste it in the phone app."
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource InkSoftBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,2,0,10" />
+
+                                        <Border Background="{DynamicResource PaperAltBrush}"
+                                                BorderBrush="{DynamicResource InkBrush}"
+                                                BorderThickness="2"
+                                                Padding="10,7">
+                                            <StackPanel>
+                                                <TextBlock Text="ONE-TIME CODE" FontFamily="{DynamicResource MonoMediumFont}" FontSize="9.5" Foreground="{DynamicResource InkSoftBrush}" />
+                                                <TextBlock Text="{Binding OfferTokenDisplay}"
+                                                           FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                                           FontSize="14"
+                                                           Foreground="{DynamicResource InkBrush}"
+                                                           Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                            <Border Background="{DynamicResource CyanBrush}"
+                                                    BorderBrush="{DynamicResource InkBrush}"
+                                                    BorderThickness="2"
+                                                    Padding="8,4">
+                                                <TextBlock Text="{Binding OfferExpiryText}"
+                                                           FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                                           FontSize="11"
+                                                           Foreground="{DynamicResource InkBrush}" />
+                                            </Border>
+                                            <TextBlock Text="{Binding OfferHostPort}"
+                                                       FontFamily="{DynamicResource MonoFont}"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource InkSoftBrush}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="10,0,0,0" />
+                                        </StackPanel>
+
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0"
+                                                    Content="COPY LINK"
+                                                    Command="{Binding CopyLinkCommand}"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    FontSize="9.5"
+                                                    Padding="3,5"
+                                                    Margin="0,0,4,0" />
+                                            <Button Grid.Column="1"
+                                                    Content="NEW CODE"
+                                                    Command="{Binding CreateCodeCommand}"
+                                                    Style="{StaticResource SmallButton}"
+                                                    FontSize="9.5"
+                                                    Padding="3,4"
+                                                    Margin="0,0,4,0" />
+                                            <Button Grid.Column="2"
+                                                    Content="CANCEL"
+                                                    Command="{Binding CancelCodeCommand}"
+                                                    Style="{StaticResource SmallButton}"
+                                                    FontSize="9.5"
+                                                    Padding="3,4" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border Background="{DynamicResource PaperAltBrush}"
+                                        BorderBrush="{DynamicResource InkBrush}"
+                                        BorderThickness="2"
+                                        Padding="9,7"
+                                        Margin="0,14,0,0">
+                                    <TextBlock Text="{Binding OfferLink}"
+                                               FontFamily="{DynamicResource MonoFont}"
+                                               FontSize="9.5"
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               TextWrapping="Wrap" />
+                                </Border>
+                                <TextBlock Text="No camera on the phone? Copy the link and paste it into LinkedIT's pairing screen."
+                                           FontSize="11"
+                                           Foreground="{DynamicResource InkSoftBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,8,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 02 · Confirm the code -->
+                    <Border x:Name="ConfirmCard" Style="{StaticResource Card}" Padding="18" Margin="0,0,8,0">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource StepBadge}">
+                                        <TextBlock Text="02" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="10" Foreground="{DynamicResource PaperBrush}" />
+                                    </Border>
+                                    <TextBlock Text="CONFIRM THE CODE" Style="{StaticResource PanelHeader}" />
+                                </StackPanel>
+                                <TextBlock Text="BOTH SCREENS" Style="{StaticResource MicroLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <Border Background="{DynamicResource PaperAltBrush}"
+                                    BorderBrush="{DynamicResource InkBrush}"
+                                    BorderThickness="0,2,0,0"
+                                    Padding="0,12,0,0"
+                                    Margin="0,12,0,0"
+                                    Visibility="{Binding HasNoPending, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="No phone is asking to pair right now. A request appears here the moment a phone connects with your code."
+                                           FontSize="12"
+                                           Foreground="{DynamicResource InkSoftBrush}"
+                                           TextWrapping="Wrap"
+                                           LineHeight="17" />
+                            </Border>
+
+                            <StackPanel x:Name="PendingPanel" Visibility="{Binding HasPending, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0"
+                                            Width="42"
+                                            Height="42"
+                                            Background="{DynamicResource InkBrush}"
+                                            VerticalAlignment="Top">
+                                        <TextBlock Text="{Binding PendingInitial}"
+                                                   FontFamily="{DynamicResource InterBlackFont}"
+                                                   FontSize="19"
+                                                   Foreground="{DynamicResource CyanBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                        <TextBlock Text="{Binding PendingName}"
+                                                   FontFamily="{DynamicResource InterExtraBoldFont}"
+                                                   FontSize="16"
+                                                   Foreground="{DynamicResource InkBrush}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding PendingMeta}"
+                                                   FontFamily="{DynamicResource MonoFont}"
+                                                   FontSize="10.5"
+                                                   Foreground="{DynamicResource InkSoftBrush}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="0,2,0,0" />
+                                        <TextBlock Text="{Binding PendingFingerprint}"
+                                                   FontFamily="{DynamicResource MonoFont}"
+                                                   FontSize="10"
+                                                   Foreground="{DynamicResource InkSoftBrush}"
+                                                   Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border Background="{DynamicResource CyanBrush}"
+                                        BorderBrush="{DynamicResource InkBrush}"
+                                        BorderThickness="2.5"
+                                        Padding="16,4,16,4"
+                                        HorizontalAlignment="Left"
+                                        Effect="{StaticResource HardShadowInk}"
+                                        Margin="0,14,8,0">
+                                    <TextBlock Text="{Binding PendingCode}"
+                                               FontFamily="{DynamicResource InterBlackFont}"
+                                               FontSize="44"
+                                               Foreground="{DynamicResource InkBrush}" />
+                                </Border>
+
+                                <TextBlock Text="Both screens must show these exact digits. Approve only if your phone shows the same code."
+                                           FontSize="12"
+                                           Foreground="{DynamicResource InkSoftBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,12,0,0" />
+
+                                <TextBlock Text="{Binding PendingStatusText}"
+                                           FontFamily="{DynamicResource MonoMediumFont}"
+                                           FontSize="10.5"
+                                           TextWrapping="Wrap"
+                                           Margin="0,6,0,0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource InkSoftBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PendingStatusTone}" Value="Success">
+                                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <WrapPanel Margin="0,12,0,0">
+                                    <Button Content="APPROVE &amp; TRUST"
+                                            Command="{Binding ApproveCommand}"
+                                            IsEnabled="{Binding CanApprove}"
+                                            Style="{StaticResource PrimaryButton}"
+                                            Margin="0,0,10,0" />
+                                    <Button Content="REJECT"
+                                            Command="{Binding RejectCommand}"
+                                            Style="{StaticResource SecondaryButton}" />
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <!-- This PC's identity -->
+                            <Border BorderBrush="{DynamicResource InkBrush}" BorderThickness="0,2,0,0" Margin="0,16,0,0" Padding="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="THIS PC · IDENTITY KEY" Style="{StaticResource MicroLabel}" />
+                                    <TextBlock Text="{Binding PcName}"
+                                               FontFamily="{DynamicResource InterExtraBoldFont}"
+                                               FontSize="13"
+                                               Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding PcDeviceId}"
+                                               FontFamily="{DynamicResource MonoFont}"
+                                               FontSize="10"
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding PcFingerprint}"
+                                               FontFamily="{DynamicResource MonoFont}"
+                                               FontSize="10"
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,2,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Right: trusted devices + session -->
+                <StackPanel Grid.Column="1">
+                    <Border Style="{StaticResource Card}" Padding="18" Margin="0,0,4,18">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource StepBadge}">
+                                        <TextBlock Text="03" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="10" Foreground="{DynamicResource PaperBrush}" />
+                                    </Border>
+                                    <TextBlock Text="TRUSTED DEVICES" Style="{StaticResource PanelHeader}" />
+                                </StackPanel>
+                                <Border Background="{DynamicResource CyanSoftBrush}"
+                                        BorderBrush="{DynamicResource InkBrush}"
+                                        BorderThickness="1.5"
+                                        Padding="7,3"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding DeviceCountText}"
+                                               FontFamily="{DynamicResource MonoSemiBoldFont}"
+                                               FontSize="9.5"
+                                               Foreground="{DynamicResource InkBrush}" />
+                                </Border>
+                            </Grid>
+
+                            <Border Background="{DynamicResource PaperAltBrush}"
+                                    BorderBrush="{DynamicResource InkBrush}"
+                                    BorderThickness="2"
+                                    Padding="12"
+                                    Margin="0,12,0,0"
+                                    Visibility="{Binding HasNoDevices, Converter={StaticResource BoolToVis}}">
+                                <StackPanel>
+                                    <TextBlock Text="No trusted phones yet."
+                                               FontFamily="{DynamicResource InterExtraBoldFont}"
+                                               FontSize="13" />
+                                    <TextBlock Text="A phone appears here after you approve the 6 digits. You can turn its permissions off or unpair it at any time."
+                                               FontSize="11.5"
+                                               Foreground="{DynamicResource InkSoftBrush}"
+                                               TextWrapping="Wrap"
+                                               LineHeight="16"
+                                               Margin="0,3,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <ItemsControl ItemsSource="{Binding Devices}"
+                                          Margin="0,4,0,0"
+                                          Visibility="{Binding HasDevices, Converter={StaticResource BoolToVis}}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{DynamicResource InkBrush}"
+                                                BorderThickness="0,0,0,2"
+                                                Padding="0,12,0,10">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Grid.Column="0"
+                                                            Width="38"
+                                                            Height="38"
+                                                            Background="{DynamicResource InkBrush}"
+                                                            VerticalAlignment="Top">
+                                                        <TextBlock Text="{Binding Initial}"
+                                                                   FontFamily="{DynamicResource InterBlackFont}"
+                                                                   FontSize="17"
+                                                                   Foreground="{DynamicResource CyanBrush}"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1" Margin="11,0,0,0">
+                                                        <TextBlock Text="{Binding Name}"
+                                                                   FontFamily="{DynamicResource InterExtraBoldFont}"
+                                                                   FontSize="14.5"
+                                                                   Foreground="{DynamicResource InkBrush}"
+                                                                   TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding ModelLine}"
+                                                                   FontFamily="{DynamicResource MonoFont}"
+                                                                   FontSize="10"
+                                                                   Foreground="{DynamicResource InkSoftBrush}"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   Margin="0,2,0,0" />
+                                                    </StackPanel>
+                                                </Grid>
+
+                                                <TextBlock Text="{Binding FingerprintLine}"
+                                                           FontFamily="{DynamicResource MonoFont}"
+                                                           FontSize="10"
+                                                           Foreground="{DynamicResource InkSoftBrush}"
+                                                           Margin="0,8,0,0" />
+                                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                    <TextBlock Text="{Binding PairedText}"
+                                                               FontFamily="{DynamicResource MonoFont}"
+                                                               FontSize="9.5"
+                                                               Foreground="{DynamicResource InkSoftBrush}" />
+                                                    <TextBlock Text=" · " FontFamily="{DynamicResource MonoFont}" FontSize="9.5" Foreground="{DynamicResource InkSoftBrush}" />
+                                                    <TextBlock Text="{Binding LastSeenText}"
+                                                               FontFamily="{DynamicResource MonoFont}"
+                                                               FontSize="9.5"
+                                                               Foreground="{DynamicResource InkSoftBrush}" />
+                                                </StackPanel>
+
+                                                <WrapPanel Margin="0,10,0,0">
+                                                    <CheckBox Content="FILES"
+                                                              IsChecked="{Binding FilesEnabled, Mode=TwoWay}"
+                                                              Style="{StaticResource BrutalCheckBox}"
+                                                              VerticalAlignment="Center"
+                                                              Margin="0,0,16,0"
+                                                              ToolTip="Allow this phone to use Files over an authenticated session" />
+                                                    <CheckBox Content="CLIPBOARD"
+                                                              IsChecked="{Binding ClipboardEnabled, Mode=TwoWay}"
+                                                              Style="{StaticResource BrutalCheckBox}"
+                                                              VerticalAlignment="Center"
+                                                              Margin="0,0,16,0"
+                                                              ToolTip="Allow this phone to use the clipboard over an authenticated session" />
+                                                    <Button Content="UNPAIR"
+                                                            Command="{Binding UnpairCommand}"
+                                                            Style="{StaticResource SmallButton}"
+                                                            ToolTip="Forget this phone and revoke its access" />
+                                                </WrapPanel>
+                                                <TextBlock Text="{Binding PermissionSummary}"
+                                                           FontFamily="{DynamicResource MonoFont}"
+                                                           FontSize="9.5"
+                                                           Foreground="{DynamicResource InkSoftBrush}"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,4,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Padding="18" Margin="0,0,4,0">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource StepBadge}">
+                                        <TextBlock Text="04" FontFamily="{DynamicResource MonoSemiBoldFont}" FontSize="10" Foreground="{DynamicResource PaperBrush}" />
+                                    </Border>
+                                    <TextBlock Text="SESSIONS" Style="{StaticResource PanelHeader}" />
+                                </StackPanel>
+                                <TextBlock Text="PROTOCOL v2" Style="{StaticResource MicroLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <Border Background="{DynamicResource PaperAltBrush}"
+                                    BorderBrush="{DynamicResource InkBrush}"
+                                    BorderThickness="2"
+                                    Padding="10,8"
+                                    Margin="0,12,0,0">
+                                <TextBlock Text="{Binding SessionText}"
+                                           FontFamily="{DynamicResource MonoMediumFont}"
+                                           FontSize="10.5"
+                                           Foreground="{DynamicResource InkBrush}"
+                                           TextWrapping="Wrap" />
+                            </Border>
+
+                            <TextBlock Text="A session is accepted only from a phone on the trusted list whose signature verifies against its saved key. Both sides then agree on a one-time P-256 ECDH key and encrypt traffic with AES-256-GCM. Turning a permission off or unpairing takes effect on the next session."
+                                       FontSize="11.5"
+                                       Foreground="{DynamicResource InkSoftBrush}"
+                                       TextWrapping="Wrap"
+                                       LineHeight="16.5"
+                                       Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Status strip -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource PaperAltBrush}"
+                BorderBrush="{DynamicResource InkBrush}"
+                BorderThickness="0,3,0,0"
+                Padding="26,9">
+            <TextBlock Text="{Binding StatusText}"
+                       FontFamily="{DynamicResource MonoMediumFont}"
+                       FontSize="11"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding StatusText}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusTone}" Value="Success">
+                                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding StatusTone}" Value="Error">
+                                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Border>
+    </Grid>
+</Window>

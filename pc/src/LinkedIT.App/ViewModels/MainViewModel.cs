@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using LinkedIT.Core;
+using LinkedIT.Core.Trust;
 using LinkedIT.Transport;
 
 namespace LinkedIT.App.ViewModels;
@@ -72,7 +73,17 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         Clipboard.ActivityLogged += (message, detail, isError) =>
             LogActivity("CLIP", message, detail, highlight: !isError);
 
+        Trust = new TrustService();
+        Settings = new SettingsViewModel(Trust);
+        Settings.ActivityLogged += (message, detail, highlight) =>
+            LogActivity("TRUST", message, detail, highlight);
+
         LogActivity("SYS", $"LinkedIT {AppVersion} started", ModuleSummary, highlight: false);
+        if (Trust.ListenerError is not null)
+        {
+            LogActivity("TRUST", "Pairing listener offline", Trust.ListenerError, highlight: false);
+        }
+
         SelectedNav = NavItems[0];
         _ = RefreshAsync();
     }
@@ -94,6 +105,10 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     public FilesViewModel Files { get; }
 
     public ClipboardViewModel Clipboard { get; }
+
+    public TrustService Trust { get; }
+
+    public SettingsViewModel Settings { get; }
 
     public NavItem? SelectedNav
     {
@@ -178,7 +193,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         }
     }
 
-    public string IssueLine => $"Issue {AppVersion} — Windows x64 + Android · Protocol v1";
+    public string IssueLine => $"Issue {AppVersion} — Windows x64 + Android · Protocol v{ProtocolInfo.Version}";
 
     public string IssueDateLine =>
         $"{DateTime.Now:dddd, d MMMM yyyy} · One PC, one phone, zero cables in your way";
@@ -415,6 +430,8 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 
     public void Dispose()
     {
+        Settings.Dispose();
+        Trust.Dispose();
         Files.Dispose();
         Clipboard.Dispose();
     }

@@ -19,6 +19,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\LinkedIT.Core\LinkedIT.Core.csproj" />
     <ProjectReference Include="..\LinkedIT.Transport\LinkedIT.Transport.csproj" />
     <ProjectReference Include="..\LinkedIT.Modules.Files\LinkedIT.Modules.Files.csproj">

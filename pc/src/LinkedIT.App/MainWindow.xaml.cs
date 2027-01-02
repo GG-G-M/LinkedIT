@@ -36,6 +36,7 @@ public partial class MainWindow : Window
     private bool _pcDragArmed;
     private bool _phoneDragArmed;
     private ClipboardMonitor? _clipboardMonitor;
+    private SettingsWindow? _settingsWindow;
 
     public MainWindow()
     {
@@ -61,6 +62,32 @@ public partial class MainWindow : Window
             // What was already on the clipboard before LinkedIT started is not a new copy.
             vm.Clipboard.SeedInitialClipboard(current);
         }
+    }
+
+    private void OpenSettings_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm)
+        {
+            return;
+        }
+
+        if (_settingsWindow is null)
+        {
+            _settingsWindow = new SettingsWindow
+            {
+                Owner = this,
+                DataContext = vm.Settings
+            };
+            _settingsWindow.Closed += (_, _) => _settingsWindow = null;
+        }
+
+        if (_settingsWindow.WindowState == WindowState.Minimized)
+        {
+            _settingsWindow.WindowState = WindowState.Normal;
+        }
+
+        _settingsWindow.Show();
+        _settingsWindow.Activate();
     }
 
     private void OnClipboardChanged()
