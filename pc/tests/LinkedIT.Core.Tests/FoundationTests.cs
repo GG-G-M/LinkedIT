@@ -227,9 +227,9 @@ public sealed class CapabilityBusTests
     }
 
     [Fact]
-    public void Protocol_version_is_one()
+    public void Protocol_version_is_current()
     {
-        Assert.Equal(1, ProtocolInfo.Version);
+        Assert.Equal(2, ProtocolInfo.Version);
         Assert.False(string.IsNullOrWhiteSpace(ProtocolInfo.AppVersion));
     }
 }
